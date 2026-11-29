@@ -787,6 +787,7 @@ jobs:
           cat <<'KOTLIN' > "$SRC/MainActivity.kt"
           package dev.mochijiggle
 
+          import android.app.Activity
           import android.app.WallpaperManager
           import android.content.ComponentName
           import android.content.Intent
@@ -796,9 +797,8 @@ jobs:
           import android.widget.Button
           import android.widget.FrameLayout
           import android.widget.LinearLayout
-          import androidx.appcompat.app.AppCompatActivity
 
-          class MainActivity : AppCompatActivity() {
+          class MainActivity : Activity() {
               private lateinit var paintView: PaintView
 
               override fun onCreate(savedInstanceState: Bundle?) {
@@ -871,9 +871,9 @@ jobs:
           cat <<'KOTLIN' > "$SRC/SettingsActivity.kt"
           package dev.mochijiggle
 
+          import android.app.Activity
           import android.content.Intent
           import android.graphics.Color
-          import android.net.Uri
           import android.os.Bundle
           import android.widget.ArrayAdapter
           import android.widget.Button
@@ -883,18 +883,20 @@ jobs:
           import android.widget.SeekBar
           import android.widget.Spinner
           import android.widget.TextView
-          import androidx.activity.result.contract.ActivityResultContracts
-          import androidx.appcompat.app.AppCompatActivity
 
-          class SettingsActivity : AppCompatActivity() {
+          class SettingsActivity : Activity() {
               private lateinit var prefs: JigglePrefs
               private lateinit var cfg: JiggleConfig
               private var bgUriText: TextView? = null
 
-              private val pickImageLauncher = registerForActivityResult(
-                  ActivityResultContracts.OpenDocument()
-              ) { uri: Uri? ->
-                  if (uri != null) {
+              companion object {
+                  private const val REQ_PICK_IMAGE = 1001
+              }
+
+              override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+                  super.onActivityResult(requestCode, resultCode, data)
+                  if (requestCode == REQ_PICK_IMAGE && resultCode == RESULT_OK) {
+                      val uri = data?.data ?: return
                       runCatching {
                           contentResolver.takePersistableUriPermission(
                               uri,
@@ -924,7 +926,7 @@ jobs:
                       adapter = ArrayAdapter(
                           this@SettingsActivity,
                           android.R.layout.simple_spinner_dropdown_item,
-                          JiggleMode.entries.map { it.label }
+                          JiggleMode.values().map { it.label }
                       )
                       setSelection(cfg.mode.ordinal)
                   }
@@ -935,7 +937,7 @@ jobs:
                       adapter = ArrayAdapter(
                           this@SettingsActivity,
                           android.R.layout.simple_spinner_dropdown_item,
-                          BackgroundStyle.entries.map { it.label }
+                          BackgroundStyle.values().map { it.label }
                       )
                       setSelection(cfg.backgroundStyle.ordinal)
                   }
@@ -943,7 +945,13 @@ jobs:
 
                   val pickBgBtn = Button(this).apply {
                       text = "Pick Background Image"
-                      setOnClickListener { pickImageLauncher.launch(arrayOf("image/*")) }
+                      setOnClickListener {
+                          val pickIntent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                              addCategory(Intent.CATEGORY_OPENABLE)
+                              type = "image/*"
+                          }
+                          startActivityForResult(pickIntent, REQ_PICK_IMAGE)
+                      }
                   }
                   col.addView(pickBgBtn)
                   bgUriText = label("Custom BG: ${cfg.customBgUri ?: "None"}")
@@ -1021,8 +1029,8 @@ jobs:
                       text = "Save Settings"
                       setOnClickListener {
                           cfg = cfg.copy(
-                              mode = JiggleMode.entries[modeSpinner.selectedItemPosition],
-                              backgroundStyle = BackgroundStyle.entries[bgSpinner.selectedItemPosition],
+                              mode = JiggleMode.values()[modeSpinner.selectedItemPosition],
+                              backgroundStyle = BackgroundStyle.values()[bgSpinner.selectedItemPosition],
                               preserveVolume = preserveVolBox.isChecked,
                               showGloss = glossBox.isChecked,
                               showTrail = trailBox.isChecked
@@ -1096,7 +1104,7 @@ jobs:
               <application
                   android:allowBackup="true"
                   android:label="MochiJiggle"
-                  android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
                   <activity
                       android:name=".MainActivity"
@@ -1126,7 +1134,6 @@ jobs:
               </application>
           </manifest>
           XML
-
       - name: Build
         run: cd MochiJiggle && gradle assembleDebug
       - uses: actions/upload-artifact@v4
