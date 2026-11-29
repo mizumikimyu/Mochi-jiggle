@@ -204,10 +204,932 @@ jobs:
           aW4vcmVzL3htbC93YWxscGFwZXIueG1sUEsFBgAAAAAMAAwAOAQAABElAAAAAA==
           EOF
           unzip -q p.zip
+      - name: Apply expanded jiggle & wallpaper features
+        run: |
+          SRC="MochiJiggle/app/src/main/java/dev/mochijiggle"
+          RES="MochiJiggle/app/src/main/res"
+          MANIFEST="MochiJiggle/app/src/main/AndroidManifest.xml"
+          mkdir -p "$SRC" "$RES/xml"
+
+          cat <<'KOTLIN' > "$SRC/JiggleSettings.kt"
+          package dev.mochijiggle
+
+          import android.content.Context
+          import android.content.SharedPreferences
+          import android.graphics.Color
+
+          enum class JiggleMode(val label: String) {
+              SQUASH_STRETCH("Squash & Stretch"),
+              SPRING_WOBBLE("Spring Wobble"),
+              JELLY_RIPPLE("Jelly Ripple"),
+              PENDULUM_SWAY("Pendulum Sway"),
+              ELASTIC_PULSE("Elastic Pulse")
+          }
+
+          enum class BackgroundStyle(val label: String) {
+              OBSIDIAN("Obsidian Dark"),
+              AURORA_GRADIENT("Aurora Gradient"),
+              CUSTOM_IMAGE("Custom Image")
+          }
+
+          data class JiggleConfig(
+              val mode: JiggleMode = JiggleMode.SQUASH_STRETCH,
+              val backgroundStyle: BackgroundStyle = BackgroundStyle.AURORA_GRADIENT,
+              val customBgUri: String? = null,
+              val mochiColor: Int = Color.parseColor("#FF8FAB"),
+              val showGloss: Boolean = true,
+              val showTrail: Boolean = true,
+              val trailLength: Int = 6,
+              val baseRadiusDp: Float = 110f,
+              val stiffness: Float = 140f,
+              val damping: Float = 11f,
+              val maxStretch: Float = 1.65f,
+              val minSquash: Float = 0.55f,
+              val preserveVolume: Boolean = true,
+              val impulseStrength: Float = 1.0f,
+              val gravityPull: Float = 0.35f,
+              val idlePulseAmp: Float = 0.08f,
+              val idlePulseSpeed: Float = 2.4f,
+              val targetFps: Int = 60
+          )
+
+          class JigglePrefs(context: Context) {
+              private val prefs: SharedPreferences =
+                  context.getSharedPreferences("mochi_jiggle_prefs", Context.MODE_PRIVATE)
+
+              fun load(): JiggleConfig {
+                  val modeName = prefs.getString("mode", JiggleMode.SQUASH_STRETCH.name)
+                  val bgName = prefs.getString("bg_style", BackgroundStyle.AURORA_GRADIENT.name)
+                  return JiggleConfig(
+                      mode = runCatching { JiggleMode.valueOf(modeName!!) }.getOrDefault(JiggleMode.SQUASH_STRETCH),
+                      backgroundStyle = runCatching { BackgroundStyle.valueOf(bgName!!) }.getOrDefault(BackgroundStyle.AURORA_GRADIENT),
+                      customBgUri = prefs.getString("custom_bg_uri", null),
+                      mochiColor = prefs.getInt("mochi_color", Color.parseColor("#FF8FAB")),
+                      showGloss = prefs.getBoolean("show_gloss", true),
+                      showTrail = prefs.getBoolean("show_trail", true),
+                      trailLength = prefs.getInt("trail_length", 6).coerceIn(1, 16),
+                      baseRadiusDp = prefs.getFloat("base_radius_dp", 110f).coerceIn(40f, 240f),
+                      stiffness = prefs.getFloat("stiffness", 140f).coerceIn(20f, 500f),
+                      damping = prefs.getFloat("damping", 11f).coerceIn(2f, 40f),
+                      maxStretch = prefs.getFloat("max_stretch", 1.65f).coerceIn(1.05f, 2.5f),
+                      minSquash = prefs.getFloat("min_squash", 0.55f).coerceIn(0.25f, 0.95f),
+                      preserveVolume = prefs.getBoolean("preserve_volume", true),
+                      impulseStrength = prefs.getFloat("impulse_strength", 1.0f).coerceIn(0.1f, 3.0f),
+                      gravityPull = prefs.getFloat("gravity_pull", 0.35f).coerceIn(0f, 2.0f),
+                      idlePulseAmp = prefs.getFloat("idle_pulse_amp", 0.08f).coerceIn(0f, 0.4f),
+                      idlePulseSpeed = prefs.getFloat("idle_pulse_speed", 2.4f).coerceIn(0.2f, 8.0f),
+                      targetFps = prefs.getInt("target_fps", 60).coerceIn(24, 120)
+                  )
+              }
+
+              fun save(cfg: JiggleConfig) {
+                  prefs.edit()
+                      .putString("mode", cfg.mode.name)
+                      .putString("bg_style", cfg.backgroundStyle.name)
+                      .putString("custom_bg_uri", cfg.customBgUri)
+                      .putInt("mochi_color", cfg.mochiColor)
+                      .putBoolean("show_gloss", cfg.showGloss)
+                      .putBoolean("show_trail", cfg.showTrail)
+                      .putInt("trail_length", cfg.trailLength)
+                      .putFloat("base_radius_dp", cfg.baseRadiusDp)
+                      .putFloat("stiffness", cfg.stiffness)
+                      .putFloat("damping", cfg.damping)
+                      .putFloat("max_stretch", cfg.maxStretch)
+                      .putFloat("min_squash", cfg.minSquash)
+                      .putBoolean("preserve_volume", cfg.preserveVolume)
+                      .putFloat("impulse_strength", cfg.impulseStrength)
+                      .putFloat("gravity_pull", cfg.gravityPull)
+                      .putFloat("idle_pulse_amp", cfg.idlePulseAmp)
+                      .putFloat("idle_pulse_speed", cfg.idlePulseSpeed)
+                      .putInt("target_fps", cfg.targetFps)
+                      .apply()
+              }
+          }
+          KOTLIN
+
+          cat <<'KOTLIN' > "$SRC/Jiggle.kt"
+          package dev.mochijiggle
+
+          import kotlin.math.abs
+          import kotlin.math.exp
+          import kotlin.math.hypot
+          import kotlin.math.sin
+
+          class JiggleEngine {
+              var x: Float = 0f
+              var y: Float = 0f
+              var vx: Float = 0f
+              var vy: Float = 0f
+
+              var stretchX: Float = 1f
+              var stretchY: Float = 1f
+              private var vStretch: Float = 0f
+
+              var angleDeg: Float = 0f
+              private var vAngle: Float = 0f
+
+              private var rippleTime: Float = 0f
+              private var rippleActive: Boolean = false
+              private var phase: Float = 0f
+
+              fun setRestCenter(cx: Float, cy: Float, snap: Boolean = false) {
+                  if (snap) {
+                      x = cx
+                      y = cy
+                      vx = 0f
+                      vy = 0f
+                  }
+              }
+
+              fun applyImpulse(dx: Float, dy: Float, strength: Float) {
+                  vx += dx * strength
+                  vy += dy * strength
+                  vStretch += ((dx + dy) * 0.0025f) * strength
+                  vAngle += (dx * 0.08f) * strength
+                  rippleTime = 0f
+                  rippleActive = true
+              }
+
+              fun step(dtRaw: Float, anchorX: Float, anchorY: Float, cfg: JiggleConfig) {
+                  val dt = dtRaw.coerceIn(0.001f, 0.033f)
+                  phase += dt * cfg.idlePulseSpeed
+
+                  val targetY = anchorY + (cfg.gravityPull * 35f)
+                  val ax = (anchorX - x) * cfg.stiffness - vx * cfg.damping
+                  val ay = (targetY - y) * cfg.stiffness - vy * cfg.damping
+                  vx += ax * dt
+                  vy += ay * dt
+                  x += vx * dt
+                  y += vy * dt
+
+                  val speed = hypot(vx.toDouble(), vy.toDouble()).toFloat()
+                  val rawStretchDelta = (speed / 1400f).coerceIn(0f, cfg.maxStretch - 1f)
+
+                  var targetScaleX = 1f
+                  var targetScaleY = 1f
+
+                  when (cfg.mode) {
+                      JiggleMode.SQUASH_STRETCH -> {
+                          if (abs(vx) >= abs(vy)) {
+                              targetScaleX = (1f + rawStretchDelta).coerceAtMost(cfg.maxStretch)
+                              targetScaleY = if (cfg.preserveVolume) {
+                                  (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
+                              } else {
+                                  (1f - rawStretchDelta * 0.5f).coerceIn(cfg.minSquash, cfg.maxStretch)
+                              }
+                          } else {
+                              targetScaleY = (1f + rawStretchDelta).coerceAtMost(cfg.maxStretch)
+                              targetScaleX = if (cfg.preserveVolume) {
+                                  (1f / targetScaleY).coerceIn(cfg.minSquash, cfg.maxStretch)
+                              } else {
+                                  (1f - rawStretchDelta * 0.5f).coerceIn(cfg.minSquash, cfg.maxStretch)
+                              }
+                          }
+                      }
+                      JiggleMode.SPRING_WOBBLE -> {
+                          val wobble = sin(phase * 3.5f) * (rawStretchDelta * 0.85f + 0.02f)
+                          targetScaleX = (1f + wobble).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          targetScaleY = if (cfg.preserveVolume) {
+                              (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          } else {
+                              (1f - wobble).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          }
+                      }
+                      JiggleMode.JELLY_RIPPLE -> {
+                          var wave = 0f
+                          if (rippleActive) {
+                              rippleTime += dt
+                              val envelope = exp(-2.8f * rippleTime)
+                              wave = (sin(22.0 * rippleTime) * envelope).toFloat() * 0.35f
+                              if (rippleTime > 2.2f) rippleActive = false
+                          }
+                          targetScaleX = (1f + wave + rawStretchDelta * 0.4f).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          targetScaleY = if (cfg.preserveVolume) {
+                              (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          } else {
+                              (1f - wave).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          }
+                      }
+                      JiggleMode.PENDULUM_SWAY -> {
+                          val desiredAngle = (vx * 0.025f).coerceIn(-38f, 38f)
+                          val aa = (desiredAngle - angleDeg) * (cfg.stiffness * 0.6f) - vAngle * cfg.damping
+                          vAngle += aa * dt
+                          angleDeg += vAngle * dt
+                          targetScaleX = (1f + rawStretchDelta * 0.35f).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          targetScaleY = if (cfg.preserveVolume) 1f / targetScaleX else 1f
+                      }
+                      JiggleMode.ELASTIC_PULSE -> {
+                          val pulse = sin(phase) * cfg.idlePulseAmp
+                          targetScaleX = (1f + pulse + rawStretchDelta * 0.3f).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          targetScaleY = if (cfg.preserveVolume) {
+                              (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          } else {
+                              (1f + pulse * 0.7f).coerceIn(cfg.minSquash, cfg.maxStretch)
+                          }
+                      }
+                  }
+
+                  if (cfg.mode != JiggleMode.PENDULUM_SWAY) {
+                      val targetAngle = (vx * 0.012f).coerceIn(-20f, 20f)
+                      val aa = (targetAngle - angleDeg) * (cfg.stiffness * 0.5f) - vAngle * cfg.damping
+                      vAngle += aa * dt
+                      angleDeg += vAngle * dt
+                  }
+
+                  val blend = (1f - exp(-dt * (cfg.stiffness * 0.14f))).coerceIn(0f, 1f)
+                  stretchX += (targetScaleX - stretchX) * blend
+                  stretchY += (targetScaleY - stretchY) * blend
+                  vStretch *= exp(-dt * cfg.damping)
+              }
+          }
+          KOTLIN
+
+          cat <<'KOTLIN' > "$SRC/PaintView.kt"
+          package dev.mochijiggle
+
+          import android.content.Context
+          import android.graphics.Bitmap
+          import android.graphics.BitmapFactory
+          import android.graphics.Canvas
+          import android.graphics.Color
+          import android.graphics.LinearGradient
+          import android.graphics.Paint
+          import android.graphics.RectF
+          import android.graphics.Shader
+          import android.net.Uri
+          import android.util.AttributeSet
+          import android.view.MotionEvent
+          import android.view.View
+
+          private data class TrailSample(val x: Float, val y: Float, val sx: Float, val sy: Float, val rot: Float)
+
+          class MochiCanvasRenderer(context: Context) {
+              private val appContext = context.applicationContext
+              val engine = JiggleEngine()
+              var config: JiggleConfig = JigglePrefs(appContext).load()
+                  set(value) {
+                      field = value
+                      updateColors()
+                      loadCustomBitmapIfNeeded()
+                  }
+
+              private var widthPx: Float = 1080f
+              private var heightPx: Float = 1920f
+              private var initialized = false
+              private var customBgBitmap: Bitmap? = null
+              private var loadedUriStr: String? = null
+
+              private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+              private val mochiPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+              private val trailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+              private val glossPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                  style = Paint.Style.FILL
+                  color = Color.argb(85, 255, 255, 255)
+              }
+              private val ovalRect = RectF()
+              private val trail = ArrayDeque<TrailSample>()
+
+              init {
+                  updateColors()
+                  loadCustomBitmapIfNeeded()
+              }
+
+              private fun updateColors() {
+                  mochiPaint.color = config.mochiColor
+                  trailPaint.color = config.mochiColor
+              }
+
+              private fun loadCustomBitmapIfNeeded() {
+                  if (config.backgroundStyle != BackgroundStyle.CUSTOM_IMAGE || config.customBgUri == null) {
+                      return
+                  }
+                  if (config.customBgUri == loadedUriStr && customBgBitmap != null) return
+                  loadedUriStr = config.customBgUri
+                  runCatching {
+                      val uri = Uri.parse(config.customBgUri)
+                      appContext.contentResolver.openInputStream(uri)?.use { stream ->
+                          customBgBitmap = BitmapFactory.decodeStream(stream)
+                      }
+                  }
+              }
+
+              fun resize(w: Int, h: Int) {
+                  if (w <= 0 || h <= 0) return
+                  widthPx = w.toFloat()
+                  heightPx = h.toFloat()
+                  if (!initialized) {
+                      engine.setRestCenter(widthPx / 2f, heightPx / 2f, snap = true)
+                      initialized = true
+                  }
+                  if (config.backgroundStyle == BackgroundStyle.AURORA_GRADIENT) {
+                      bgPaint.shader = LinearGradient(
+                          0f, 0f, widthPx, heightPx,
+                          intArrayOf(Color.parseColor("#141226"), Color.parseColor("#2A1B3D"), Color.parseColor("#18283B")),
+                          null,
+                          Shader.TileMode.CLAMP
+                      )
+                  } else {
+                      bgPaint.shader = null
+                  }
+              }
+
+              fun pokeCenter() {
+                  engine.applyImpulse(
+                      dx = ((kotlin.random.Random.nextFloat() - 0.5f) * 900f),
+                      dy = (-650f - kotlin.random.Random.nextFloat() * 400f),
+                      strength = config.impulseStrength
+                  )
+              }
+
+              fun onTouch(event: MotionEvent): Boolean {
+                  when (event.actionMasked) {
+                      MotionEvent.ACTION_DOWN -> {
+                          engine.applyImpulse(0f, -450f, config.impulseStrength)
+                          return true
+                      }
+                      MotionEvent.ACTION_MOVE -> {
+                          val dx = (event.x - engine.x) * 6.5f
+                          val dy = (event.y - engine.y) * 6.5f
+                          engine.applyImpulse(dx, dy, config.impulseStrength * 0.45f)
+                          return true
+                      }
+                      MotionEvent.ACTION_UP -> {
+                          engine.applyImpulse(0f, 350f, config.impulseStrength * 0.6f)
+                          return true
+                      }
+                  }
+                  return false
+              }
+
+              fun updateAndDraw(canvas: Canvas, dtSec: Float) {
+                  val cx = widthPx / 2f
+                  val cy = heightPx / 2f
+                  engine.step(dtSec, cx, cy, config)
+
+                  if (config.showTrail) {
+                      trail.addFirst(TrailSample(engine.x, engine.y, engine.stretchX, engine.stretchY, engine.angleDeg))
+                      while (trail.size > config.trailLength) {
+                          trail.removeLast()
+                      }
+                  } else {
+                      trail.clear()
+                  }
+
+                  when (config.backgroundStyle) {
+                      BackgroundStyle.OBSIDIAN -> canvas.drawColor(Color.parseColor("#0D0E15"))
+                      BackgroundStyle.AURORA_GRADIENT -> canvas.drawRect(0f, 0f, widthPx, heightPx, bgPaint)
+                      BackgroundStyle.CUSTOM_IMAGE -> {
+                          val bmp = customBgBitmap
+                          if (bmp != null) {
+                              canvas.drawBitmap(bmp, null, RectF(0f, 0f, widthPx, heightPx), null)
+                          } else {
+                              canvas.drawColor(Color.parseColor("#11131C"))
+                          }
+                      }
+                  }
+
+                  val density = appContext.resources.displayMetrics.density
+                  val r = config.baseRadiusDp * density
+
+                  if (config.showTrail && trail.size > 1) {
+                      trail.forEachIndexed { idx, sample ->
+                          if (idx == 0) return@forEachIndexed
+                          val frac = 1f - (idx.toFloat() / trail.size.toFloat())
+                          trailPaint.alpha = (frac * 55f).toInt().coerceIn(5, 80)
+                          drawMochiShape(
+                              canvas, sample.x, sample.y,
+                              r * (0.85f + 0.15f * frac),
+                              sample.sx, sample.sy, sample.rot,
+                              trailPaint, drawGloss = false
+                          )
+                      }
+                  }
+
+                  drawMochiShape(
+                      canvas, engine.x, engine.y, r,
+                      engine.stretchX, engine.stretchY, engine.angleDeg,
+                      mochiPaint, drawGloss = config.showGloss
+                  )
+              }
+
+              private fun drawMochiShape(
+                  canvas: Canvas,
+                  px: Float,
+                  py: Float,
+                  radius: Float,
+                  sx: Float,
+                  sy: Float,
+                  rotDeg: Float,
+                  paint: Paint,
+                  drawGloss: Boolean
+              ) {
+                  canvas.save()
+                  canvas.translate(px, py)
+                  canvas.rotate(rotDeg)
+                  canvas.scale(sx, sy)
+                  ovalRect.set(-radius, -radius * 0.85f, radius, radius * 0.85f)
+                  canvas.drawRoundRect(ovalRect, radius * 0.72f, radius * 0.72f, paint)
+                  if (drawGloss) {
+                      canvas.drawOval(-radius * 0.55f, -radius * 0.62f, -radius * 0.05f, -radius * 0.25f, glossPaint)
+                  }
+                  canvas.restore()
+              }
+          }
+
+          class PaintView @JvmOverloads constructor(
+              context: Context,
+              attrs: AttributeSet? = null
+          ) : View(context, attrs) {
+
+              private val prefs = JigglePrefs(context)
+              val renderer = MochiCanvasRenderer(context)
+              private var lastFrameNs: Long = 0L
+
+              private val frameRunnable = object : Runnable {
+                  override fun run() {
+                      val now = System.nanoTime()
+                      lastFrameNs = now
+                      invalidate()
+                      val delayMs = (1000L / renderer.config.targetFps).coerceAtLeast(8L)
+                      postDelayed(this, delayMs)
+                  }
+              }
+
+              fun reloadConfig() {
+                  renderer.config = prefs.load()
+              }
+
+              override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+                  super.onSizeChanged(w, h, oldw, oldh)
+                  renderer.resize(w, h)
+              }
+
+              override fun onTouchEvent(event: MotionEvent): Boolean {
+                  return renderer.onTouch(event) || super.onTouchEvent(event)
+              }
+
+              override fun onDraw(canvas: Canvas) {
+                  super.onDraw(canvas)
+                  renderer.updateAndDraw(canvas, 0.016f)
+              }
+
+              override fun onAttachedToWindow() {
+                  super.onAttachedToWindow()
+                  reloadConfig()
+                  lastFrameNs = 0L
+                  post(frameRunnable)
+              }
+
+              override fun onDetachedFromWindow() {
+                  removeCallbacks(frameRunnable)
+                  super.onDetachedFromWindow()
+              }
+          }
+          KOTLIN
+
+          cat <<'KOTLIN' > "$SRC/MochiWallpaperService.kt"
+          package dev.mochijiggle
+
+          import android.graphics.Canvas
+          import android.os.Handler
+          import android.os.Looper
+          import android.service.wallpaper.WallpaperService
+          import android.view.MotionEvent
+          import android.view.SurfaceHolder
+
+          class MochiWallpaperService : WallpaperService() {
+              override fun onCreateEngine(): Engine = MochiEngine()
+
+              private inner class MochiEngine : Engine() {
+                  private val prefs = JigglePrefs(this@MochiWallpaperService)
+                  private val renderer = MochiCanvasRenderer(this@MochiWallpaperService)
+                  private val handler = Handler(Looper.getMainLooper())
+                  private var visible = false
+                  private var lastFrameNs = 0L
+
+                  private val drawRunnable = object : Runnable {
+                      override fun run() {
+                          if (!visible) return
+                          drawFrame()
+                          val delayMs = (1000L / renderer.config.targetFps).coerceAtLeast(8L)
+                          handler.postDelayed(this, delayMs)
+                      }
+                  }
+
+                  override fun onSurfaceCreated(holder: SurfaceHolder) {
+                      super.onSurfaceCreated(holder)
+                      renderer.config = prefs.load()
+                  }
+
+                  override fun onSurfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+                      super.onSurfaceChanged(holder, format, width, height)
+                      renderer.resize(width, height)
+                  }
+
+                  override fun onVisibilityChanged(visible: Boolean) {
+                      this.visible = visible
+                      handler.removeCallbacks(drawRunnable)
+                      if (visible) {
+                          renderer.config = prefs.load()
+                          lastFrameNs = 0L
+                          handler.post(drawRunnable)
+                      }
+                  }
+
+                  override fun onOffsetsChanged(
+                      xOffset: Float,
+                      yOffset: Float,
+                      xOffsetStep: Float,
+                      yOffsetStep: Float,
+                      xPixelOffset: Int,
+                      yPixelOffset: Int
+                  ) {
+                      super.onOffsetsChanged(xOffset, yOffset, xOffsetStep, yOffsetStep, xPixelOffset, yPixelOffset)
+                      renderer.engine.applyImpulse(
+                          dx = (xOffset - 0.5f) * 280f,
+                          dy = (yOffset - 0.5f) * 140f,
+                          strength = renderer.config.impulseStrength * 0.5f
+                      )
+                  }
+
+                  override fun onTouchEvent(event: MotionEvent) {
+                      super.onTouchEvent(event)
+                      renderer.onTouch(event)
+                  }
+
+                  override fun onDestroy() {
+                      super.onDestroy()
+                      handler.removeCallbacks(drawRunnable)
+                  }
+
+                  private fun drawFrame() {
+                      val now = System.nanoTime()
+                      val dt = if (lastFrameNs == 0L) 0.016f else ((now - lastFrameNs) / 1_000_000_000f)
+                      lastFrameNs = now
+
+                      val holder = surfaceHolder
+                      var canvas: Canvas? = null
+                      try {
+                          canvas = holder.lockCanvas()
+                          if (canvas != null) {
+                              renderer.updateAndDraw(canvas, dt)
+                          }
+                      } finally {
+                          if (canvas != null) {
+                              holder.unlockCanvasAndPost(canvas)
+                          }
+                      }
+                  }
+              }
+          }
+          KOTLIN
+
+          cat <<'KOTLIN' > "$SRC/MainActivity.kt"
+          package dev.mochijiggle
+
+          import android.app.WallpaperManager
+          import android.content.ComponentName
+          import android.content.Intent
+          import android.graphics.Color
+          import android.os.Bundle
+          import android.view.Gravity
+          import android.widget.Button
+          import android.widget.FrameLayout
+          import android.widget.LinearLayout
+          import androidx.appcompat.app.AppCompatActivity
+
+          class MainActivity : AppCompatActivity() {
+              private lateinit var paintView: PaintView
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+
+                  val root = FrameLayout(this)
+                  paintView = PaintView(this)
+                  root.addView(
+                      paintView,
+                      FrameLayout.LayoutParams(
+                          FrameLayout.LayoutParams.MATCH_PARENT,
+                          FrameLayout.LayoutParams.MATCH_PARENT
+                      )
+                  )
+
+                  val bar = LinearLayout(this).apply {
+                      orientation = LinearLayout.HORIZONTAL
+                      gravity = Gravity.CENTER
+                      setBackgroundColor(Color.argb(165, 15, 16, 24))
+                      setPadding(24, 20, 24, 20)
+                  }
+
+                  val pokeBtn = Button(this).apply {
+                      text = "Poke"
+                      setOnClickListener { paintView.renderer.pokeCenter() }
+                  }
+
+                  val settingsBtn = Button(this).apply {
+                      text = "Settings"
+                      setOnClickListener {
+                          startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
+                      }
+                  }
+
+                  val wallpaperBtn = Button(this).apply {
+                      text = "Wallpaper"
+                      setOnClickListener {
+                          val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+                              putExtra(
+                                  WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                                  ComponentName(this@MainActivity, MochiWallpaperService::class.java)
+                              )
+                          }
+                          startActivity(intent)
+                      }
+                  }
+
+                  bar.addView(pokeBtn)
+                  bar.addView(settingsBtn)
+                  bar.addView(wallpaperBtn)
+
+                  root.addView(
+                      bar,
+                      FrameLayout.LayoutParams(
+                          FrameLayout.LayoutParams.MATCH_PARENT,
+                          FrameLayout.LayoutParams.WRAP_CONTENT,
+                          Gravity.BOTTOM
+                      )
+                  )
+                  setContentView(root)
+              }
+
+              override fun onResume() {
+                  super.onResume()
+                  paintView.reloadConfig()
+              }
+          }
+          KOTLIN
+
+          cat <<'KOTLIN' > "$SRC/SettingsActivity.kt"
+          package dev.mochijiggle
+
+          import android.content.Intent
+          import android.graphics.Color
+          import android.net.Uri
+          import android.os.Bundle
+          import android.widget.ArrayAdapter
+          import android.widget.Button
+          import android.widget.CheckBox
+          import android.widget.LinearLayout
+          import android.widget.ScrollView
+          import android.widget.SeekBar
+          import android.widget.Spinner
+          import android.widget.TextView
+          import androidx.activity.result.contract.ActivityResultContracts
+          import androidx.appcompat.app.AppCompatActivity
+
+          class SettingsActivity : AppCompatActivity() {
+              private lateinit var prefs: JigglePrefs
+              private lateinit var cfg: JiggleConfig
+              private var bgUriText: TextView? = null
+
+              private val pickImageLauncher = registerForActivityResult(
+                  ActivityResultContracts.OpenDocument()
+              ) { uri: Uri? ->
+                  if (uri != null) {
+                      runCatching {
+                          contentResolver.takePersistableUriPermission(
+                              uri,
+                              Intent.FLAG_GRANT_READ_URI_PERMISSION
+                          )
+                      }
+                      cfg = cfg.copy(customBgUri = uri.toString(), backgroundStyle = BackgroundStyle.CUSTOM_IMAGE)
+                      prefs.save(cfg)
+                      bgUriText?.text = "Custom BG: ${uri.lastPathSegment ?: uri}"
+                  }
+              }
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  prefs = JigglePrefs(this)
+                  cfg = prefs.load()
+
+                  val scroll = ScrollView(this)
+                  val col = LinearLayout(this).apply {
+                      orientation = LinearLayout.VERTICAL
+                      setPadding(36, 36, 36, 72)
+                  }
+                  scroll.addView(col)
+
+                  col.addView(label("Jiggle Mode"))
+                  val modeSpinner = Spinner(this).apply {
+                      adapter = ArrayAdapter(
+                          this@SettingsActivity,
+                          android.R.layout.simple_spinner_dropdown_item,
+                          JiggleMode.entries.map { it.label }
+                      )
+                      setSelection(cfg.mode.ordinal)
+                  }
+                  col.addView(modeSpinner)
+
+                  col.addView(label("Background Style"))
+                  val bgSpinner = Spinner(this).apply {
+                      adapter = ArrayAdapter(
+                          this@SettingsActivity,
+                          android.R.layout.simple_spinner_dropdown_item,
+                          BackgroundStyle.entries.map { it.label }
+                      )
+                      setSelection(cfg.backgroundStyle.ordinal)
+                  }
+                  col.addView(bgSpinner)
+
+                  val pickBgBtn = Button(this).apply {
+                      text = "Pick Background Image"
+                      setOnClickListener { pickImageLauncher.launch(arrayOf("image/*")) }
+                  }
+                  col.addView(pickBgBtn)
+                  bgUriText = label("Custom BG: ${cfg.customBgUri ?: "None"}")
+                  col.addView(bgUriText)
+
+                  col.addView(label("Mochi Color"))
+                  val colorRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                  val presets = listOf(
+                      "Sakura" to "#FF8FAB",
+                      "Mint" to "#70E1C8",
+                      "Lavender" to "#B59BFF",
+                      "Peach" to "#FFB37B",
+                      "Sky" to "#7CC6FE"
+                  )
+                  presets.forEach { (name, hex) ->
+                      val parsed = Color.parseColor(hex)
+                      colorRow.addView(Button(this).apply {
+                          text = name
+                          setOnClickListener {
+                              cfg = cfg.copy(mochiColor = parsed)
+                              prefs.save(cfg)
+                          }
+                      })
+                  }
+                  col.addView(colorRow)
+
+                  val preserveVolBox = CheckBox(this).apply {
+                      text = "Preserve Volume (Squash & Stretch)"
+                      isChecked = cfg.preserveVolume
+                  }
+                  val glossBox = CheckBox(this).apply {
+                      text = "Show Gloss Highlight"
+                      isChecked = cfg.showGloss
+                  }
+                  val trailBox = CheckBox(this).apply {
+                      text = "Show Motion Trail"
+                      isChecked = cfg.showTrail
+                  }
+                  col.addView(preserveVolBox)
+                  col.addView(glossBox)
+                  col.addView(trailBox)
+
+                  addSlider(col, "Size (dp)", 40, 240, cfg.baseRadiusDp.toInt()) { v ->
+                      cfg = cfg.copy(baseRadiusDp = v.toFloat())
+                  }
+                  addSlider(col, "Stiffness", 20, 500, cfg.stiffness.toInt()) { v ->
+                      cfg = cfg.copy(stiffness = v.toFloat())
+                  }
+                  addSlider(col, "Damping", 2, 40, cfg.damping.toInt()) { v ->
+                      cfg = cfg.copy(damping = v.toFloat())
+                  }
+                  addSlider(col, "Max Stretch (x100)", 105, 250, (cfg.maxStretch * 100).toInt()) { v ->
+                      cfg = cfg.copy(maxStretch = v / 100f)
+                  }
+                  addSlider(col, "Min Squash (x100)", 25, 95, (cfg.minSquash * 100).toInt()) { v ->
+                      cfg = cfg.copy(minSquash = v / 100f)
+                  }
+                  addSlider(col, "Impulse Strength (x100)", 10, 300, (cfg.impulseStrength * 100).toInt()) { v ->
+                      cfg = cfg.copy(impulseStrength = v / 100f)
+                  }
+                  addSlider(col, "Gravity Pull (x100)", 0, 200, (cfg.gravityPull * 100).toInt()) { v ->
+                      cfg = cfg.copy(gravityPull = v / 100f)
+                  }
+                  addSlider(col, "Idle Pulse Amp (x100)", 0, 40, (cfg.idlePulseAmp * 100).toInt()) { v ->
+                      cfg = cfg.copy(idlePulseAmp = v / 100f)
+                  }
+                  addSlider(col, "Trail Length", 1, 16, cfg.trailLength) { v ->
+                      cfg = cfg.copy(trailLength = v)
+                  }
+                  addSlider(col, "Target FPS", 24, 120, cfg.targetFps) { v ->
+                      cfg = cfg.copy(targetFps = v)
+                  }
+
+                  val saveBtn = Button(this).apply {
+                      text = "Save Settings"
+                      setOnClickListener {
+                          cfg = cfg.copy(
+                              mode = JiggleMode.entries[modeSpinner.selectedItemPosition],
+                              backgroundStyle = BackgroundStyle.entries[bgSpinner.selectedItemPosition],
+                              preserveVolume = preserveVolBox.isChecked,
+                              showGloss = glossBox.isChecked,
+                              showTrail = trailBox.isChecked
+                          )
+                          prefs.save(cfg)
+                          finish()
+                      }
+                  }
+                  col.addView(saveBtn)
+
+                  setContentView(scroll)
+              }
+
+              private fun label(text: String) = TextView(this).apply {
+                  this.text = text
+                  setPadding(0, 18, 0, 6)
+              }
+
+              private fun addSlider(
+                  parent: LinearLayout,
+                  title: String,
+                  min: Int,
+                  max: Int,
+                  current: Int,
+                  onChange: (Int) -> Unit
+              ) {
+                  val tv = label("$title: $current")
+                  val sb = SeekBar(this).apply {
+                      this.max = max - min
+                      progress = (current - min).coerceIn(0, max - min)
+                      setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                          override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                              val actual = min + progress
+                              tv.text = "$title: $actual"
+                              onChange(actual)
+                              prefs.save(cfg)
+                          }
+                          override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+                          override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+                      })
+                  }
+                  parent.addView(tv)
+                  parent.addView(sb)
+              }
+          }
+          KOTLIN
+
+          cat <<'KOTLIN' > "$SRC/Util.kt"
+          package dev.mochijiggle
+
+          object Util {
+              fun clamp(value: Float, min: Float, max: Float): Float = value.coerceIn(min, max)
+          }
+          KOTLIN
+
+          cat <<'XML' > "$RES/xml/wallpaper.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+              android:label="MochiJiggle Live Wallpaper"
+              android:settingsActivity="dev.mochijiggle.SettingsActivity" />
+          XML
+
+          cat <<'XML' > "$MANIFEST"
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+              <uses-feature
+                  android:name="android.software.live_wallpaper"
+                  android:required="true" />
+
+              <application
+                  android:allowBackup="true"
+                  android:label="MochiJiggle"
+                  android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+
+                  <activity
+                      android:name=".SettingsActivity"
+                      android:exported="false" />
+
+                  <service
+                      android:name=".MochiWallpaperService"
+                      android:exported="true"
+                      android:permission="android.permission.BIND_WALLPAPER">
+                      <intent-filter>
+                          <action android:name="android.service.wallpaper.WallpaperService" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.service.wallpaper"
+                          android:resource="@xml/wallpaper" />
+                  </service>
+
+              </application>
+          </manifest>
+          XML
+
       - name: Build
         run: cd MochiJiggle && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MochiJiggle-apk
           path: MochiJiggle/app/build/outputs/apk/debug/app-debug.apk
-          
