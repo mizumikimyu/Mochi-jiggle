@@ -16,1124 +16,306 @@ jobs:
       - name: Unpack the project
         run: |
           base64 -d > p.zip <<'EOF'
-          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
+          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
-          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
+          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
-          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
-          KzE42HuvM6L6nTOpvd/6kpHqDxsr3gcG1+kPUEsBAhQDFAAAAAgAOal9XdOjf01oAAAAjgAAABwA
-          AAAAAAAAAAAAAKSBAAAAAE1vY2hpSmlnZ2xlL2J1aWxkLmdyYWRsZS5rdHNQSwECFAMUAAAACAA5
-          qX1dbwQaV7IAAAAYAQAAHwAAAAAAAAAAAAAApIGiAAAATW9jaGlKaWdnbGUvc2V0dGluZ3MuZ3Jh
-          ZGxlLmt0c1BLAQIUAxQAAAAIADmpfV08FYcRlgEAAKoCAAAVAAAAAAAAAAAAAACkgZEBAABNb2No
-          aUppZ2dsZS9SRUFETUUubWRQSwECFAMUAAAACAA5qX1dDHAPTEoAAABPAAAAHQAAAAAAAAAAAAAA
-          pIFaAwAATW9jaGlKaWdnbGUvZ3JhZGxlLnByb3BlcnRpZXNQSwECFAMUAAAACAA5qX1dTsEnevUA
-          AADmAQAAIAAAAAAAAAAAAAAApIHfAwAATW9jaGlKaWdnbGUvYXBwL2J1aWxkLmdyYWRsZS5rdHNQ
-          SwECFAMUAAAACAA5qX1dyiV0hKEBAABYBAAALAAAAAAAAAAAAAAApIESBQAATW9jaGlKaWdnbGUv
-          YXBwL3NyYy9tYWluL0FuZHJvaWRNYW5pZmVzdC54bWxQSwECFAMUAAAACAA5qX1dHhvTb0IEAACh
-          CgAAOgAAAAAAAAAAAAAApIH9BgAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWluL2phdmEvZGV2L21v
-          Y2hpamlnZ2xlL1BhaW50Vmlldy5rdFBLAQIUAxQAAAAIADmpfV2mN3cv5wcAAKgXAAA9AAAAAAAA
-          AAAAAACkgZcLAABNb2NoaUppZ2dsZS9hcHAvc3JjL21haW4vamF2YS9kZXYvbW9jaGlqaWdnbGUv
-          TWFpbkFjdGl2aXR5Lmt0UEsBAhQDFAAAAAgAOal9XVsG54n+BQAAxRAAADcAAAAAAAAAAAAAAKSB
-          2RMAAE1vY2hpSmlnZ2xlL2FwcC9zcmMvbWFpbi9qYXZhL2Rldi9tb2NoaWppZ2dsZS9KaWdnbGUu
-          a3RQSwECFAMUAAAACAA5qX1duZpneaUHAAAwFwAARgAAAAAAAAAAAAAApIEsGgAATW9jaGlKaWdn
-          bGUvYXBwL3NyYy9tYWluL2phdmEvZGV2L21vY2hpamlnZ2xlL01vY2hpV2FsbHBhcGVyU2Vydmlj
-          ZS5rdFBLAQIUAxQAAAAIADmpfV3LuFE03AEAAMgDAAA1AAAAAAAAAAAAAACkgTUiAABNb2NoaUpp
-          Z2dsZS9hcHAvc3JjL21haW4vamF2YS9kZXYvbW9jaGlqaWdnbGUvVXRpbC5rdFBLAQIUAxQAAAAI
-          ADmpfV1tSxNxYQAAAHAAAAAuAAAAAAAAAAAAAACkgWQkAABNb2NoaUppZ2dsZS9hcHAvc3JjL21h
-          aW4vcmVzL3htbC93YWxscGFwZXIueG1sUEsFBgAAAAAMAAwAOAQAABElAAAAAA==
+          PQFQSwMEFAAAAAgAiCh+XSTGD0Z3AAAAlQAAABUAAABNb2NoaUppZ2dsZS9SRUFETUUubWQ1jTEK
+          g0AUBXtP8SCNNh4hYJqEhEDAE6i7ug+++2X9G8ntQ5RUU8zAnPDUIRB3TpN4lE10SekgfHtsncjS
+          LT5VxSVTHDZawD9pLTsqykOdcbB5PSpognjDlXbLPZrBqHFFvwc0jElnWPBYGX/XXdSfWTBSfF18
+          AVBLAwQUAAAACACIKH5dDHAPTEoAAABPAAAAHQAAAE1vY2hpSmlnZ2xlL2dyYWRsZS5wcm9wZXJ0
+          aWVzJcYxDoAwCADAvX+Rwb2Dv3AlhZIqLQlUo7938KYzFxBHUobj7ugSedn7s0rCQW6N4Are/u65
+          ogan06a2AcWIIearnK3WVhpq+gBQSwMEFAAAAAgAiCh+XU7BJ3r1AAAA5gEAACAAAABNb2NoaUpp
+          Z2dsZS9hcHAvYnVpbGQuZ3JhZGxlLmt0c5WQPWvDMBCGd/+KQ1OziLoNZPJkOqRDAk3JWhRJUc6R
+          dEKSDaX4vxd/1KSBDn0n8XL36OGCbQ36BF8FAACqBybJceFVJFRchGBRiozk2WqZoGh4o/MpCvSJ
+          Xylb9D8rbFX0xfyeoV44nYKQGipgSnfckbxgg8ZYzcYJSS6g1Qd1hQqe12On9Fm0Ntfkz2hm0pAb
+          pa36kzjEoZ+IT+ulyyIanX99NKTTMSH5mtQgWd73O+FG+ZI/Tvj+VnsfBpl045iojVLX5ILIeEKL
+          +RMqeBWdOE5Afnx5O2z3u49yc6f2j6VJYjr/4gBN595H0ii8YdAXffENUEsDBBQAAAAIAIgofl3K
+          JXSEoQEAAFgEAAAsAAAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWluL0FuZHJvaWRNYW5pZmVzdC54
+          bWytVMFu2zAMvecrBN0jbbchsNO5W4F1SIKi29Bjwcm0TUyWPIlO078f3NiO46ZADzv68fGRfBSd
+          XB1qK/YYInmXyo/qgxTojM/JlalsuVh+klfrRVKDowIji0NtXVyBy4OnPJUVc7PSOpoKa4iqx5Xx
+          tYbmjw4YdY/J9UIIIZI2YlwWCNwGFH1s5aDGVA7Z0Rf8BAGVpT0+PoG1DTQY5EgP+LelgHkqObQo
+          he61oWksGWDybuRa+I02lVtvKhLfqSwtnoS4wq7w5+E78rNF/bND1RYYA4FVGyorVjufmU74GkI/
+          yrGkYdoTP89GUVsgl/WxUz08ND7w2PhJ50WLHKPjZUGWMZzHxlqTyc5NOyarI0dts9vd6MuZiAHG
+          0od5wzOZgaU22a/dl28396/EEv1Gu4kePJlgEcOeDJ4pzB3rNvQwLPvHMUFezJjZeJFzae8XiQ2G
+          muLx/Q8unDB1fbv7+viQbTZ32d3N/X9dWW+KGl+4ejX+u11/CdbIsMyB4b0FpycVfRtMdwyH2uoJ
+          Q09X2yv096YnB7deJHr4S6wX/wBQSwMEFAAAAAgAiCh+XWf3WUUMBgAADhAAADoAAABNb2NoaUpp
+          Z2dsZS9hcHAvc3JjL21haW4vamF2YS9kZXYvbW9jaGlqaWdnbGUvUGFpbnRWaWV3Lmt0nVftk9o2
+          E//OX7Hth46ccXWGXtoclNwQjrbX3kEGSPNMO52MzixYPVlyZfHWTP73jiTbGANN57kPnL3v2v3t
+          ap2x+JmtEBa4oamKE/4nX60Etlo8zZQ2wORCK76gsZIGpaFD+39nmuyVZlnC45y+4SZl2UX2kMkN
+          yy+zlVD6Ivct4/Ky57dKG9R36+XyP4j8b4k6VQu8KDrF+MSVyulsnxtMh0LFz03uhuOWPirDlRxt
+          8DRQx/+V47ZkPCsjuKQpMwlNuWy1YsHyHNwprRyJza4LRcJDyDTfMIOwYQJYnmFsuvCDUKzBynna
+          hRlPA+hCaSWAjy0AgFilGZNcSVBPf2JsCrL9s6rDycNkOoM+cGkGWrP9ZElcRahePZHOy5chfPcy
+          hPZ1FIRwYFxHIbRvohA63xwzOi8tMYpCaGjclPR2OwoCF8OnVsuHoWHLhOiCB9It9EGuhWiVMaYs
+          f86hD8zHN14LkX/vZV+TGU/pb5PxaOZt1tMSM7lpqnkwnqjZGP5WEqEPUUWwYLEEuLqCCDJboxDa
+          gJrlGEIHMsH2lfCTXucJ9OEmWlY0JWdGq2ccyUUXCLmXJoCvX8M7yU1wdMpD1BrEzvpcntL35+gC
+          1Aa1YJbpUERO85ChrLjulw7G8/sPg4f7wezDDw+DH09VBHtC8Tklp8Ulr2MqQ0lzsxdYKtOZfaOz
+          +XTyy6hX8G1ShiyrZIYso9PJu/FdXeBnxau4qX3xIpUrFyONLcKgX0NauxOF8G0Uwk0U9Aop204D
+          wVcHg+6NDkfj+Whal5rxv23s19fLylHOU7plz5b8ETKVm3u5YYIvmMGJHEieMjsASACf6rBeriXk
+          aO5TtsKcbEt0h5B2wXVaAeHb10Etf7YRoA/boyZNt5ZEt3xhEriCTs9TE0dNkK8SY8mVzlJpIBy4
+          hAjW0nABB7jXfJXmcx1DH9Lf+R8nrCc7GZZArMgXHrDw1VdWo4im37fRFaQiFEtLAkeJVbYn/pz2
+          GlnyFR1Mf3zz4dWrV69CMHqNwZFPFDkWiaKxRmbQv5B0G0KahHDB1rEVNzB+539AH556bgz4F9/8
+          5Okg/al64lVNSdAsYyyQ6d+URMK74Lr4Y+Xjlrp54OBXTM75dDCevR1MR+N50DsyXBq1Pav5Ap11
+          JR+R5WuNZDvLMHYeQkiq56AxslO2ew99KJSsGF2hw603EFCj3CVBgl6p8NMFhaShcOTIoi7lkliH
+          obfyoriGDoI5msLw4o6nKHPbCltq1L2dRSGQLVyVSiX1KMGNXNxptiVxt6hV8+yuEVgxNV3ZltZD
+          30OzCe6YLjTb1ktTXWqdjv355joIzmjMcWfIl8NEqRyBQZYoo74Moeq/ZQiHrluGfnoEPdBo1lqe
+          A9cSiL9N+tBpRmnHy1OaHXV9VWul7dixIuvMYai2jdB1ZniKj1wInpOTk+Rsg+SEGDOBpDxJMVMO
+          9a8drJwsB2ZwEvbCFSs8Z+dz6jHVmBulmyH6VGkM/m3SHmlczLpN4CI30Ae72ZEohKgoYnnMgyFf
+          +GLYbEMHp9Bq+8fg/52tqe2hchzddsHu1Fyu8UiwuMIpE1nCionLLVbsShJA+7vID8ab6AxYywF5
+          FHNhsTnozrfcXK3jxO2vBLtQW2eDLrxRSiCTtZN9FsvGmiNIWWwNPbL8GRchIN3Zn31RgVPI1SlI
+          0fqf8xTP1dpdHBcKfki4TZ7LeaG0ZCLHI1m7aSHdWbC7hngBqQeyn5t7x97DVdkUlu8fD/d1ghIa
+          h20mpZZROhjO7yfjD3eT92O7Cn6EjGlL1/jXGnNzx3MmhNreS4M6xszUauNuy57fD3c9vw/ue+CX
+          JbILYR/UcnHB8ePk15F3XNdrWv28nXdvw3Pk4WA8HD1YB7Xd95ZyubG+HJzP1K1Z1QKm5ULqNqki
+          2ur7Z188NW8IN+CgD6QGgttiWbntQjuAKyD2CjkinrkBD4voe7/pFCv+C+/iSK5aQt3XlHd6JLAr
+          vj2L5i77px3A6fcpOZDoo1ogHT6MBtPAj4Dqk8ENALvZFCe0o+CBSyRiF4LYh2ALG1rnhyOd2XE+
+          tf4BUEsDBBQAAAAIAIgofl2EFo2R/g4AAM8yAAA9AAAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWlu
+          L2phdmEvZGV2L21vY2hpamlnZ2xlL01haW5BY3Rpdml0eS5rdLU7bXPbuNHf8yv2NPd0yB7D2L60
+          c5VPySPLSuLWljSSLml7k9FAJCThTBEsAMqWXf/3zgJ8AV/kl/SaD5YELBa7i30HkpDgmqwphHTn
+          b3mwYb+x9Tqir16xbcKFAhKHgrPQJ0ni9wPFdkzt2+a+kChKSELFFYnJmoo6TMBjRWPlD/g24TGN
+          1Yhs6SGgC/1Rn10LkmxYIP0zprYkeWL6AwkUFw1aC6iLLVnTcxrwsEnshojwhgjqz2gs+VPTw10L
+          sW0wl0wqGj+53QEJcumfpSwKW8fjMGpIM1Us8uf7hIafSZQ2pneM3vgfBWk7UT33mdGbgxMfBU8b
+          R3DDwjVV/lmqFI8PTA42NLg+47cHpj9xwe54rEg0CwSPojYiMtBLFlMiLsmepw3xZyBP4phRen1G
+          GrLOZuf0Vj2yeM6JLHa+5ipisb8lauNvyW3rMItfvQoiIiVcERbn5gRdyL86rgctCgP3rwAAEsF2
+          RFGIiKIsZgp2RECy68KEsNgQehDsjsf0jN92oSK1g+A0JsvILCgOzAbekQgk20IPZmzruLU5AeoG
+          enB89NNRc2YDPTj58W1zBkm8CG+hB825NAmJYvEaerAikaQNYrY8pGcqltCDvhBkj6L72SjiuwZ9
+          kRHH88ETQVcSlnuIyN0e7mFN1WxDBA0ngq6ooHFApdPR/rPjwdX4fLiYTC8+9+dDFx5eVdCt0hjC
+          xNl14SJWLvSgtFB0pNH+nG1pLBmPHWtmML6aXA7/vvhldDFfnF9MPNj5in+IOFGoM4JKnoqASj9k
+          MonI/ooqwQLp+opfxKrGEZIQJc6NJsGDTfZ5Q9l6o7qgseIprJA8W1988zEhgmylc+PBJl/V3OBu
+          51zTfRdmSrB4jZi0EP01VUhR5+77++zAHxbfX9N9xwOD1w/pCpe6LTglVTZWD3Ix3mfYaciU4/pJ
+          enCTnWvE7LinqMF+xEmYMaRRuKeQ7HwW70jEQqKoU5wg31EhWGhI4fFAUJxedsG43/duZqb4T6YJ
+          FX4J5BYzqE4hGs6hMysgtQ1tWeygHXkQbtHvqM2E3dJIlgi1QTnqptQH+CNsya0Tbv2NPhyzooEB
+          3mjsT4FVdUgz1ya2VxUOBeeqpjyO2jCLbITwuWA0VkQxHtdV7fNwOr8Y9C+rCyRVExKGLF47YeIc
+          n7geGtPJkfnMf//kWuQkO+iVHlJT4UFFXG9AbTzkyrUW+UuRyk1DbfVox4O/HLklBnsZj2dK8Gs6
+          jEPowT3cwet3WmKSqisir507D8G2RF7LX+++tqqbLckNj0IqHpelgcHcRseTHmRh3R8MR/PhtA5H
+          wlCLItnVjiOfMHAeOoki1lds37/qzwefFpP+dDiae3DkwfHKramA1LEXI0QRhGtkI1TAo8d5C3j0
+          IjVBeEtLjjKF0ESiqrx1LUXWlBVsBzw6IBAD+F8I5M0bmGy44vAD3OSZckUOiiePy0GHIRZcQw9M
+          nDLzp3rQV/QW7a2jN+lkg5KqcTyIWHBdJhJ6RkM1NE1S1UAuqSpwz6gCIiFiO1oy0TEwrVtJsqP9
+          KEJPyxMaDzacSyoq+yqelOrIgmst4iMPDkj5y7Q/WQzGo7mWshZxGyZJ1YsQndiIUIFyRIon1UO8
+          4iEtzYmSkApUGw86ONNpx7LUIp3yGydiUo1XTke7o44HnaEgkuKXSUT2Hdcr8hgMaQxevysQZu4F
+          56EH7BS2RFzPaEQDRUMnX+YBa3qUAsdD+fXA6hOfRJKjmhRbneAyWwb/5DGV7ULAKXAoCTawIRKY
+          ksBvYkBnh8kzJJu9xLTk2YI6Rtmc4J8f8c9bFFGeu+UiAqn5wL0d5tpMFlks9Io0tmZWBUih5vMN
+          k3oPYBJ43GkBNdqOCGk42JB4TS2tX3jAYySLrcD5Lk9cXZO8dHjc8fQMj104BhpJCke2RdjyKHas
+          uoE7wW+edhZBRIloGLQeLXgdaBhktmTTQLT7jp2vZ7Wos8QqS6OK6GZG7RhnRr7W3Y2gbQ5Hjxb0
+          TTWMPgxJFcpRloQa0DZCK0aDe9EijpsE8RRWXICTAIvzrBM3cYH6gm75jtZSx/vEv6b7h457egCC
+          x2YuSy0rBBzIMi2tzUVZGmrxDc+6DFAo/G93kRVcWnrfjstWU8RrBdWIFQ5hUiZMnTOdT0l2p/1d
+          x4OTIw9O8M9fMH07mGahme9aPGGen1mF0Gl7FZAjK1N/S9CVEK2FIrWrCniyZ/G63c/lgKhFKvcX
+          nar9bbC4bGtntAX2JxI8ra1OTLbUgy1JXEtvE0OK26L1y6Z5LQvbQmSVFctn2NIT9uRco5CROE0k
+          PVCH6aM4ZC3faDFVq9EqUia6S9VmWhtZph6iXbM3dZ/6jCQNFaevE9+a5zXjpe/lyR4UBxKZdoTl
+          2XLQVieMk1oGr4890wype1aEGJldmiTgRIOGmN4qD3iScMkUhWSDWUmFHL3scXryQ4Ef4NiF/8PO
+          kP/P8Wg480CJtEJlkFhJt+b1v/BEVVwjzcrv4dYCO/fL+mePH38G9OJ6pXCkZn013foY8aXJznX8
+          s05awBqZw4PsVF2FHdjWen3dP2AKkvhm/Xc9gwg9re3msnn3tNgnX/HQ8DVBKhq18roMnIgspCu3
+          sU5SdaLrZNPJwbyp1YdXcD3Zw6kRaJjlCR6IRHbjNIpcyAYw3zT8esiGp2lyTWpmB7PKdFsEkVQN
+          zA2GibCcq6prwKwNaTU3FA4WUR9YRI0WlaBI7k1JpmZVX1fonpvuVzqFcRVZsIUYE68CMZYElazY
+          cqNHZrSlRZnpQUIEjVW1a+wBuo+ys3df4RH9St43r5lH4Xfw4zT7OWN3GE2O/7TCEUkVdj1XJKCO
+          8lX21Wte3+RQ/tn48tzeolH7H/+5KP7t2t9wVlZ6ByVhFSVkSSOJwpDqZ8P9Ow+k4oJ2m21kLAO0
+          r+yCo3uUr9/BLzFTblWaNfE9mdrr7Uwa7tQSBIZWb4j0WRyygL48LTDLf2Vfn5Mb5Bzqsqua82oq
+          SRhWYi/ovsqNFZe/3VOX+wmqUhEj4kNHWCl2lyrOz7A4KUmjvJHcIlJcUQoUf/3KvvokSjYES/EV
+          gvV6iMSF41VW0/lv/7Q6RE/mVdqNK+nCRHuarC3P4xlVdR16qdag1A+1BxeNmIQoMT9smPKpHs51
+          JfG1tliDuTH/uKrg2uEdRgsyPZ5jC1LhK27Myikmm0QPR+fVttUSe4zmHq9uK0u8itOU4udr/GTx
+          KY4ngq8FldJsnE/ZK7XCZ3irRb7Dl7/RQEE339Y/AFgzvtoFwiQjwawJHVnge4/lUHb8qaSiC2ec
+          R5TEdXMuBKxjL/yQM1gR7M4Sa2M1ai9u4Ro9c3aPpdQ1BmaKCDUXJLhm8XrO02Bj8+DC/ROrefK8
+          xQ9VPc69hymHokTfBPyINeQzvIjbjksuv90T2Xi04HOi3r6cplpUKgrrFidiZS+/nyP5vaxezzVC
+          cRaJjw7yi8uqKZMOJI/c0kLFA5axukz33neBbhOlF+NdqcZYZE1G67FpWgkSGggzJ8sC2gCCVHzT
+          4dkty0bkKS/Cme7l6v5XD1g7JXk7FKktIKz7cqy9Tq3mJZNZ5xJ6eEmLHUkXw9fxafstO1iFjWl9
+          9U0fQ1aO4HnFiOmyvagUyfbOu8vf3zMsMB+6gAWBBtZ9ueeWKHc7R9cRbgsNj1UIBRmmDMi7Uqat
+          qzHq3kd1W7uGeDGC8ltbP79FqYpKXBGxRlM3Zp9V9a1BpK2ZUz29Ozy9I0hjxSKwq46G/O5Qi3Ld
+          /fe/ISMD3vXgCP7wB7hDuZox1wV868XitNqDOtiVtRtJD3YpWBxn8zxzxpvrVxFLOh4cw2ttAfpn
+          a2pJn6gzC0D9FMjfkmuKrjOru7C9wmjY8bLpy+Ho4/zTYvZpPJ27vtzwm8NnWSn6umAKOw+2WaHx
+          sxl4/84+iGSHLresFK37bKR+uUX7uGlJcFuO1+7pM6ubz74eJNm+WbReQmCSkL9v+sDFlMo0Uo55
+          4ucH+n1EfjNoBvO5/mB+MR4tPg7nRaDM60Onw5DLN3/E+6COWQ4EEn376XpwXCHy/89pImhA0Ft2
+          yu/I+V/JjmR921p6kpOc0SvovzJ7ElRm30KiiP5KY9X6+qOJQy83K6vxKxUMenr8vY9/MWyZwqbS
+          FhD0X2hFx2hfgmpPNR3OfrmcL8Z/c+sLlNi3lH9SBLk+ZdWLflaInanZxXjkz87/trgYzdFsT35q
+          Szjtl5N+qD+zvkNlxhztTL9xcbKXnVMqebTDpwWpYLqzH9LAAxavuAeLepM//xfSwCdRxAOiOLrw
+          yjb9y8vxoD8fTxez8Yf5l/50eBAHKo92PzOyTSKKaYuDD2WOPf0QBqnw8X7CPH/BZyE3hjYzal7J
+          6NcirtvMpKue/8H4/vZ0fcnTOMTSo/JU1R+baNOSpZsFPov/mkplOD/LcWB8byyoydvH+/eLOEnV
+          TAlKtg6K30+RwBoN5jwzKKY8HQi9jIB6eMv54Yl6CTcI7rO4PAV851SeQ8YsT9UX6xzK0U/2OfzP
+          OUdi3e++qx9v5ZftrAP0IwPBE0eKwNOkq43rAUG3PV6N0iiSVveuykB563508ILfyp4fICAq2IBD
+          uzC8DaiWeN1k20PTfEMUemyVCgoBT6MQYq5gSfVTDRr69ah1OR59rAStUgxt+W3+9KOWa2CSnux8
+          7Hy2eDhclfdGPTjUHn00blmB6r0fUZU9Q8mw4rG2NUdtNmpxAH33ljpt7j2fqkTZwzmCdr748g89
+          0F4qup1RsWMBdWbD0Qwd2HD6+WIwdPGVTfUpeLHBFpvr53RF0kgZEMd8+PN/TIaL/mAwvBxOx1fD
+          +XDqFgLY+oKusSchihZGxrzyqjv5GSnnw8v+PxYf+1fDx6UzIalsF042U4w7L+ba9dO4lW63ojBa
+          zR4h0eDMmyy0az+wxgiEh4ahOqCRQ31dwMtfj756UPw4Lt4uNHKEIBUk2Fc6OIj8vQckL+taS3f7
+          NVTVQjANyPKg+v+pyDOiwaf+6ONwcXnxebj40r+8nPQnw6l1fYDZ7vBWCdLEMPz7fNqvrVzg4+Lx
+          SDc2Kv89I1OSK3zWXGDKTq/b1Q/Z/d/IjtivsDDlqOZ8ujl8wFHVIJ/gu072p/F4Npxa9vvw6j9Q
+          SwMEFAAAAAgAiCh+XVSvvu2OBAAAuw0AADcAAABNb2NoaUppZ2dsZS9hcHAvc3JjL21haW4vamF2
+          YS9kZXYvbW9jaGlqaWdnbGUvUGFyYW1zLmt0rVbfb9s2EH73X3HQU4xpqa3EThM0KTqsbTIkTVBn
+          T0ExUNJJYk2Rqkj/WpH/feBRliXGyRZgfjDEI7+PH4/Hu6tYMmc5QorLw1IlBf/O81zgYJAIpjXc
+          HQwAAJZMwBw3ZzAzNZd5SAbBYhR9U16rRdWaWmjJ5RlcSeMWlWzdGaWYdUaqMlxJfQbXXJt3jufi
+          PZyDXAgxGA4GKv6OiYE7VrNSw892i7+VRDgHwbW5zZxo+7s7CCq1wjoIIbhdYs2EAG1qlLkprO0r
+          6kpJjUEIoxCiySiE8Wg0DLsEGqVWxDAr2Byh3mE8/NFoH96oRUKb3duPV8PX5ULQ5jzFFdtoKJX1
+          0R71e+GbBv5n9SZVK/lKdMnWqV17w9ZQqiWWKI2HnRAshOPIc5vhWUbC7YdEreFAC7UCoyBj2gxp
+          rrI3HIRwbBlIwoknIVYLmZC3frNfvGFCYwRaLqFkDisVxwL7lKNG2IknLEXBNnbl7/YDuIRS+0CS
+          4gnJBK/suruCaYSlBmUKrCnynuDH9N9EYzBjJR3gtqqU5gaDoeeqHwuuKURm9AVvIF6IHJuYq7rh
+          OfWj09RoXHzNOp8e6tiPyRXXdJH32w8fceTvUyBrHgGyGvTK+dCHTXwYy2kZy+EgUVIbJg2ktVIV
+          Xdbnmi252QCTKfBUYOfafMVckM5PSgi10lAV9sVvrf+dJ66Rubd/lQqEWMWxu7XXcOgKMXUhSXBo
+          DXtIomeftlaZ873KDGDqLvxjmlM8jUN4G8JRH8FkUrhcdMelxBQ0T3soe9e92PuiJLrkUznBxqjS
+          fl2j2/wrzwvjR6TbZ2a2W/WSZmevxjsEHQ7abJwLFTOxPx/njFP6+ezWdNPhByHa5/SC11DqXTa2
+          I264dbpPMbbgEKYevFTKneOeCwNu2IRAF7093ZOn00vn+1A9/9/SYW+zzHexUAkTu7LAsgwTo/+V
+          74PcrAqssUVi6oqfkmLj78Hlct2rHSmvMdkWgBf3+aLq0un7JHhVYbqHe9MtLP8jdVaRHz7VrESo
+          mXkSHI5yvKM8Gtkl05HP9GPBRBMZN6gL6Iw9vqjHd61WDpPyBb2WS54XwfBJoKeY6TO4ZLq4YdW7
+          bSt0Jc0FnO81HwwPmdAKfkIJv160Uq2Qw0zVH1lS2LkHbg7nuPkG58DNYYoZPLZr3ePqrQ7yvwL4
+          BV4AlQ+BkoGdGpPt0Z0hW0h7hoP5tmkbUjMG53Syh/k3eH8Go915qxo1GurP5BxT/4T+aS8oBdiV
+          N6zq5gFKeYEt3yVNNN2CNYztm91WfWt4OwlhWyLt2JaZtuxZw9QaXEWzw4jmqVzZoe0sXB9DYCJj
+          udtq0okW115s9ouKjjxRp1Ff1Kkv6qQv6rgviiRTa0Y6aHa9HfY6oOAS2fIZVePIU0W0HVXHvirn
+          u+b4NEsVtJ1q/URMrlNyS7uS/kAhnpM08R017UtymruaKMt2XDXtu+q0p6vvm9kiNgK7Sly3v6PZ
+          3eDIEzbxwiqaeLqivqxxX1bUkxX1ZNnOoiuq6Tlanzf9AwW3He9En/RFu8DovoW21j4O/gFQSwME
+          FAAAAAgAiCh+XcjCfK9rBwAApBQAADQAAABNb2NoaUppZ2dsZS9hcHAvc3JjL21haW4vamF2YS9k
+          ZXYvbW9jaGlqaWdnbGUvU2ltLmt0rVhtb9s4Ev6eXzEx9grSdRTFabJ79jpFttc7BEiaxaZ7d91i
+          UTASJXEtkTqJli0n+e+HIfVmS97uHq5ACpozHJIz8zwzVMq8JQs5+LxwEuVF4jcRhjE/OhJJqjIN
+          TPqZEr7jKam51M5DxDLu/5jxgGdcejzfVwwzlkbCy50fhE5YelD8jsmC9Var3Hkoc82Td7HylvvS
+          QvC1c6e0UPJ9waWu5UulYyGdhOnIYY/50HRUpmpQP2GboelMraT/Ud1IfXR0Oh7D+4JnpY6EDEFH
+          TEOiCp7PYKskzyeQc5mrDM8JWq28CIRMV3oCCc8j8DO2FjJ04Oec+/BYgo44rFkcpyzl1aKIg5An
+          LE0hzbi5JoxPj7yY5Tk8iASejgAAPJWkTAolQT3+xj0NT+ApmWsoWAy/3H94/wALeAMvR0Y7zUTB
+          NIeCZeCpOIcFnLs9SabWKLm8MBKcMXeCBVxnGSuJMUvhCX5RkhO0MzFrKLxUK2JIWL78iQe4iOGi
+          ++DDKo7z720KXFU2mg0ek3QGVvYWFiBXcdzI1mzJZ0AIhZMr+FkKTXsqQcYSfoebnV3e9u5T8Eyj
+          7O+xYtpewZwaXsMZhTEQc+Hqx5T21pv43UtYgM5WfFh8qzwWwwICFud9FSGLf+PhgiHJp2FJyIQc
+          lmBqYXx6AhanEYMFuM7ZRX+ZDjcoC+Z7s6WZ7anHLNcfh1YYwYFFKRtakbJyYDZiBb/2vINOiwc3
+          H7IUa5y83du0GDxK8TvXNVYsUoKVhFgx/0eWsSQn6Qx6NEcrCNYp/58Vi4VG86kTcn0jNRmFX6rZ
+          0QSsKcfnQXee0h0jEv2xjrgEUmkg0FxM/ak7hykO3ryZA49zjuNztwId/hMBEOnB8cKAu3s+SxUG
+          8NKb1whH5TFMnbPLy28D2iE4QndW/jn4N9f5H2BX/wtUBkSAkODCSmpRcRm1R/ksfnVyru9YviQ1
+          0XwWv7Ym2oN83RBGGZ5gid5sA7f95km8fPlmuRu3Je1eEnMkJMsZPOhMyJDuRX5/sZ3qxLtlLQxc
+          SEZBmo8oLBbokrPLWxvk8/PbZkXLRCEZmR9W393VqMkoJKMYh5XRNk8sHVW7Cllsmm1PzgK7bcU7
+          lfqnHfXyd9Ur4grJCEcjCqdw5rqtvKKvkIxwNGr90dLX9CKAE3Ad152eBzA2uolSOupoY1l46whZ
+          qCWv8vWlxW6dHmIGNxLLblNeMHM7SQMLSOYDaUW71pS89jweE7aZ2XSeACur4T4NSLWGBXRaFmeV
+          apHwOxHHIid7cEeOOmEbGJugzO0kcghhJZzAX53vAmqFn3ZgflyxJ97GErvczCsylyW82KhY2WtE
+          +gZO8AcaM362ykZUGlHZiDopbiqEiDU2OV2ebqC1RWgZ71Fzrq3DPC0KDq9ewdbBpXAFbkA7Vpoi
+          Wt+lFr16BYQ95gTPfFLVH4rLHfcigOdnsMKyFpaNkO5zXVO8dLiZtxVLh+V8KHF2OQPP1Lp3l9NY
+          DD7aZXjElG1sxHw0bgKWsrK3IGF4bdNuEn8zAb/cJTvcD3Wu4Fub9hcXmPSIjv39B/2+dZbCW5IT
+          H9NoehlUyYS4YULift35T8087jmGqRs0M1KtJ7B1bO/6D9rb+oDrdt3Xjmw3gE6yHQAr552q3+RB
+          B2iGvgimkJIVclvIlc2oWLfDqBnqGdwq5OGnXajUrPn8DMUavsfyb8aRHVPIuF5lcgeYS1jAhfsm
+          gFMo1jvm7OGQ/zrPDuf63ceb+w9f/nb/rw+9XEQnYBaiC8q57Vb0vNugdJuSg2Heh1ckNNlOYDOB
+          Ej2CrqBNMrjBBPBv2g2vxuAab+zF9hAkLIt89dZ39/98P4gUvGnCNuS72wlohK2uqsHeXVHZeIMY
+          5G9Qy9cwhqXFl/EPMcAvW1nPhEm3wiCzqJBp8q4wyCzK/4N/e5Co/G0o3PBU7WxW7s9YBmAblNF9
+          4cHY2DTB+9g0KTCFBlPqD4W0i7i6/0XkmdvOTE/3xzFHZ/CDUjFnEhbNFsedHuT5GbbOmosw0tea
+          bAyaYAy2aSzxZwTjqnu8qt4txhA+sK/9gmGjDWlU5viBAH4yQM0NdcA6EjGHRGXcdlI5sIyD5Nzn
+          vnkr16SySn2mOZFqXRFEe+pdprBvAHwE0Po9INV6hxdMShO0VVWhJqGp4ymeefxGEmxczhCAjnt+
+          HtD5IWP6gXumDVdr+Iux4uLW+wjBImyu+dUKvAtBQ351RlP8LqCF7NRem7655inxkT4fuDfBgon/
+          laYY9OvU1qnMqFVuo8slz8KSULjCzs2dBrQ+rImSYRAsKVrHh8vtMS6hnUdYLbTUbCzu1wr8iEK8
+          GdjPRhNo8zM60Jo9wgK/NMDbWZ/y8atL+ed6HFot6TU0x0yaZ5vn4Blt30keLSHjH367oPP6bnuP
+          lcw8VhzHgsJMeSquJofedXgzAQvI8E3VPrBeI8r6D7LPAms+tr0VEOHUwHHeFaMFVDHghFMD0EOP
+          q8Pe2TrM9z8qYgxPoJNNXcfc8TxC57QPyQlUK1zrqmZQd/kvR/8FUEsDBBQAAAAIAIgofl16En0W
+          TgsAADciAAA1AAAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWluL2phdmEvZGV2L21vY2hpamlnZ2xl
+          L1pvbmUua3S1WVtv3LoRfvevmJOHQFrvytL6khNv1kUKtAdG03MCpOhDjRSgJUpircua5K6k5vi/
+          FzOkJGq1PmmL1g+JOFdevhkOZ3csfmIZh4QfgrKOc/EPkWUFPzsT5a6WGliVyFokQSbZLhexCn4v
+          dMl2Pfup1oWogpLpPPh8f4rKHtUpcsxFcYpesvYkWVSnyOoV8rPUZ2dxwZSCLzspqsw7MAlPt/DH
+          omZ6CTgqRGnHPnw7AwCitrCFMN3Q98H51kxmXBPh7OXsbCfFgWkOxsdnXiXGSQHJnt/Cp7rK0EsB
+          h9ZxWsChmwxVP4Ozs4vFAn6pOIgq4TteJbzSYM4CJM9EXUEjdA5CK6ibCkqmnvBwYJd3Cs8FFhd2
+          xX+rK+71E0QvcV2oW7iv9BJcsqwbQ+7X7zKzBrakCOcQzbgVbFFiAR4aQRF/JiMZmqDlfZSSdV41
+          l9Hl7rsy37fSrL8rkrXfF+m+K8LKfXEsBN8gSuHlSFZC3CNpQuxOECVLYAvRETVTMSs4MWa2ZYhm
+          jqxEc1p8Qi4mublJ1vyVFQJnkrJC8SEgcqZ62mhIcT0I1AgGLff8zJIKqHHtNvCid2G6hKt16o/s
+          zmFfz9jPI3d9g9wouHbYKnf4EfLXocvWjvH3Rt21LmtHYH2JAmGw7h24p61IBldfCKV/Sb26XULd
+          LeF5CSpfgtJLtDZX5AjZdADJL6kX4TRwneHk4zrEmQ87uasbLi0UKBcZuPXDbjr8J9cMjzJYp4MF
+          9bwXtD+9kNKS69il6EbQFg0SOWdyhBmRWOZmPlFoZ/goOdO5S1A7zpOphYQXjKD+yTqpU7RxaUas
+          ivNaGmjSWGnpGEwLsZvBUPFK1fIndyH1Ps5/Oh0gaOLLKVYBz3u+x7Cio/kklP5gs/ed548IZrEW
+          B34Lv6/rgrMKMq49H7YI9rdvMSYGybiutKj29V7NpY0V1LC7dofXB6mm+wqKmiVexvUteF80Ys2H
+          1Z2bkPGPwgsNvqmrNz5stzYd07osYIhNgzc+XEAUhukgY2JCpGkvRwMj986RG+B0ncIKwiAMr9Yp
+          LIzOY72vYv7GH6QtNImJ34PfTQ9TYnUuazKlkrVJL4Xfb/xA15RYvdHLAGczcRqRuRt0NGLbrouG
+          xL9yvPWAJyEakMglmbDgNwZwQLxrR90EgxFgmbNOGxfGrCj0fJ1DqJg9pJFjYAgcw6bR3EgfSiRE
+          A9oqrDA8f9MHC3Hx+xgiY9yYJdDQXUUfRWYdOJrPoW6DJ4ymdyEiggC0gbozxGuX+Ew0TNs9bZxJ
+          bniRK6+0MfLeJcraUDE7z8zUbVCIEraEIJqFO1S5M4QFwXmCu0oNW1Gn+o2/MVTWU01uGugmMzmc
+          L/qVGItzVmV0nJWCH7Ym5f36K5r+YdunPByjSaQoLce9MfmxUpsxOVZs02fGypUVKXi9s7dvh4vb
+          B8kf96JIbPy8jHlGcf1npp48rBlvwRTwv3NzzOSOP1kJ9I6p7NxuodoXBXrUe1lN47qhzVdPQSMS
+          nZttLPOemHOR5XqiscNi4b6yBVWJVWWZjzmA1DKuP4uWF8rbtUsIl1A29J/9cuUp3+3L4zLNTCSu
+          tOusGtXSWoLXgagghH2lBU7a3aLeNB6H18ECbOHrlTmsIEJIrPGfkrVehDMi6kSdXLQTF82xiwFN
+          6KaFRV+C476cctPM3fQmBGxBYgJv4BzimYjalw/iK5xvwdu1D7iiEgXbr7BXuYT1Ffm6vk43uGsP
+          4uv5+cTGy9n8y1zLmhXmnTRZuHAXTmWzZA3OYGsQTT7wgvT7qV1Yx8ALxcEkK7R9vu1VXybYNNwP
+          FPMzbDqoplp1oJ8Kmr5ewOB5LPbSY7cOmtwzo6VJWloQICR8Q4otCY9vDiMJarpDg6mEbK2iIIis
+          pSR2KKfBIiUd9Tkk0sIc4RMjYX7uuFPSnTEmkXg6X4V7zB7kCJ/46yuHj3+63D2MoniiCi7gfXoC
+          IbrcBXG96+4rXXvs1U0fTsVZsWTNqNr4G5B8x5n2MHcinOigGt9x5sqvpwqwgDWcw+WouPaPgFyy
+          Fm/+iK9u+lK5capU5XYKVDc9T3qg4eZuhncZvcVwezfuE+y/x9BvBjiyMQib9XgwmDLCJcSUMb5u
+          RuRMhETlob8lwSfyv87M7o2GtSZNVhrO3phNrIyoqD+wJHC6YhOrWWvSgERjxQayzowTWMF+5h8z
+          O/Z3PKO2sOrnVm1h/vc35rqCOzpHvz/NcmJPNQh0TCUbPE/7jVl3g0c6juVEDS03NlsFUYoYoqiC
+          DyBD3x7+xtLuQEa+QYGlxfAB4tC3iOhpdxBHvoFGfDK5Og0BcwFkk+ynGviAGMTZTO9zSoSOIepM
+          qBYuQDUb05JQHY2cWEtMDUUvV9pu1cAFfL4fq3Tfn/iXkV3+t6E9YRaNKWaaqOPI7sC3oUNh1o13
+          3Si63yVM849UDzmPArO4IYmfyB5Txf9BttbjU7L/a3JegWeKtVN5OcKnHOp5iGoZOs+b8fqWkeHN
+          tNejNon8Z9qXgzYGe3zadxwZ3kz7atQmkX9f++hWwFMK4prLmN9Xnul8TBWwn3Z0c0T4+qSydwEe
+          DbR/FAxOZdtQOflRe/HQVpV9S9X+75wNXY2YNeNA1/eV9nxnekuCn60TJeXWk1IEG6d8oOBqHqQY
+          liG+Hk/zScRPntsJHrvAaviq6qZvHGdMVEe9abCx84PpKczqG+SZp+IdhJ980+YIWJJ4fXO6qnF2
+          JLOEA9aW6AYnM3wq++WENtVebLcruj+ZRfym3msR6Rr4rV3wj04rtdUhvmx9WEWpmY8Ti32nZ0Uf
+          7ivxgPmb5ouPSGpYLEzHZJTqrBQupTslofIjO2FweU2PUuocHIs/G2kzqQXdpuub1GxQGITvU7wD
+          bVdj5kob5dVEOxy1b4y27Xocq+OjeeI87U0E69FG+I6MmJ6Ia8IeGv4KobP2QmfdLaiyrnXOE8gk
+          Owjd4Y9Egmn8LUJUoGLJeQWJkDxGmgKvvFB/X/v0U0QPfaX5zkv0cNL6Cx9jVWet893NQ+EY/QbV
+          Qv1c6z+UO915/snCCFOPFdVcMj25P4Cytyg4eEIHOVM/81aTIdO8RcjpoCKiuZwxcu62wINkz1Fs
+          RDMPDu0SeHDo8F/MHkIHkpf1gXs+vLzySCrg0eLaaQv6oETl3QTrHy/XLtBsl2hBO+f3byEX6MNP
+          U57OEKZRcIOK1J8ywHcy2Mr0T5a2j+K7sTAa8nTWHVk6p07YAqKrFM7hEWdmJr+Aa8JUd+yos466
+          qaPn0c/EytDItsHwmlR03NHBhM5F4SUaLgjjP6b+Uer+qD9xprQX2fyO/QgSdx6I5nFQHQOKCgRF
+          gDe/B7z2CsMW0koFT3hxqaCFFSi7Bh9WQGdKPdaFraeCJwrn4DB/mptARtF8A2jrfEvEBeQnhKmc
+          C1pn65XZeTXdeDjxancuKV5xmXXeyXtTUlicfNLbXQlElYiYn3yoYL1mxajUpieCnbWzTYZxOIBZ
+          7AW4J41/HPeB25LcSxDrSQvnqLKAw+G4ToDxfubHi1Vc6wJj9NvJAx52tZ8ZTgg3gGJ6sMKS5C+1
+          d+BSK7dBsATqfb1yp+FuEJ8azVdTMD/ij1/rKwTLc0B3LVX90xIGkYaa2CGhB6X5uRWrp/D9GslY
+          pPy/35cN8vEw5m8jQV2YMIxSbC40azwxQ7lK/f4XEz6zKLu+Xo47rDUlS+za2qGYbS1jVqMToBqs
+          wuqWYPX4PDwOV4ahctpS2c2Vu0G5c5S749Ul5lFIxjQZi35MyeQGJ7Ca8t4Tq51aoGBe4W2NIiQ+
+          LHkBkm2sk6lEv/YFxGy2bwzfxFRLH02XkPmABtbU6aOQYSXO8DU5fKgb2W4u2+eMl7N/AVBLAwQU
+          AAAACACIKH5dL455kAwGAACrEQAARgAAAE1vY2hpSmlnZ2xlL2FwcC9zcmMvbWFpbi9qYXZhL2Rl
+          di9tb2NoaWppZ2dsZS9Nb2NoaVdhbGxwYXBlclNlcnZpY2Uua3SNWG1v2zgS/p5fMe2HgDpouW52
+          e8A68Pa8jtrNwW6COOihVxQBI40tXihKR1Kys0H++2IoKZYtua0+yJJmOC+cZ17oQsQPYo2QYMWz
+          PE7l/+R6rfDkRGZFbhwInZhcJjzOtUPt+Ix+t+6QvDaiSGVs+R/SZaI4Sp4JXQl7nJyr3BylXgup
+          e5pTYZKNMMiXqG1/8QE5qvC7IjzPXFqHGr8nbyG0WPe5csv/FDpRg5R5nheDhOWjdZjNVB4/HFIt
+          mkrGyDdCqUIUaPh/2qdlTTpcUUnc8EXuZK4Hnfb0ZWlWIsY/c5XsLHrInZKaZ8KlPBPbk5NYCWth
+          Qeg41ApjOPzEAng6AQDIKzRGJgirUkOuZwaFw0ivpUYWjKF+gkktuP1+4pdKrdFAR2/D3K5iQQgD
+          wWoU01UYWQmHUAkFVmYwgaXMWDBIT+tQwQSaoLE6RHyNbiGkrt9YMLTawH1WjKGG/TuYgC6VGuSj
+          0C2dyAqYwGg+aEgm7INnsTCBea7XU2PEI1vKjP/36mO0HDbAbkjiMCk9SqqklfeK9n8llMVBHlNq
+          LfX6GzwKbAb3j6DEX4/wBGt0NYhbLDTlgi+jj8urm7tldPPpchYFICzsJRA8DwpfGZGRiTel1oKs
+          fQIn4wcWwPPJywKppYMnijLfiAdifwKD/y/Ruve0nri7/IO4ZKnPgTHspUTQQRRdtiRYHKwJ9lnQ
+          3eZlnHpg2sibnTBnStzxHTem0T5LhV5jMmxUCKvcZMKN4VK7EDYycWnznKJcpzXhmOmDGlqRjbRW
+          0IFnhDNPP6+BVTOdH0M2XQZVLhIWnENixKYJxw/swydCp1TSPbaGVmP4I88VCn3o2Q7J1d53uQJW
+          HTJ3jeoRbEYpf4ErUSpX45PVP/z283V0N53Nonl0c7WIbqOb4B1X6IGXcYNrKkGmLUTMpdKGIF24
+          D/M2Dy6i+fTz3YfpIgo6yG+voa3a2d4F9h75GVBZHPDXZrzUgyb25Te1kBvM8gpnQql7ET9Y5jMx
+          OD9aEupwfj+wF2idyR9ZD57HbTz/rlEttl+EDxnS1hWyo0XAIZKEgthtYQKk+F+DHa+3YLOitBBK
+          vZcKWey2QQ+FdgO/wwhOT2Gz4riV1lkWNK9KWLfIE7mSSAa9muzSaQi73Vzrre5x33s+8rVuUGyz
+          eoEtGSYd9wkNkwml9+kpSMfrtPaf0gCkq2EVUyBnJi8YodpuQk/tg5fKcK32PiuOwIOuVW6ASZAa
+          RlBqJxXs2tyA374bwMS3yHajQ5B9l31PajaIXNxteAC93faeHZSsl6B5Ia8mna78RX4dso2uPSaY
+          1CYMctIGWRos7AOTYc/GTrBWjYE0UvQdff7G5pIOEnQtjMgso7acCoPJtcEVGtQxWvbaj/uvQ1hc
+          XUR31zeXn6a3UfBDTcqXtLYw47g7igVNJ871NI5RMeSVUCXaL6OvIby8vPnahc6B+Gkcl0bEL5Xf
+          tgrehSDa3nbcul33ZViNoTMC92qOzLgjboYVFzHxUVQwCQErvvX3R8I6d/l7lQtHY6dNu29YcSTR
+          tzIb7u/7VWdvKHnq1Ym2k52ewqum0NJ+7moujRG7cljk1jU1cLj2dpU3c1O/4LkRDce7owcvCycz
+          XEilpD2oKX5IzQ31Wtq8skhoDHKjfa5j/YtcpNXBngcXqMQjJrUjIWRiy97MQy/ff1pY+AnYcQPh
+          J3CjINhX5fPmWK86skMdswe2qR6UyPG9M9MhW+yjRLNwvYCTxfWp18+hsXBxCpQ00TbGgjBHIaYU
+          h2d4NwaDrjR6T66XN1ijfKGtzxwBFErEWGtlcVM6aBfJLxZ/C8eHc8RKaqFUx4lS79yY6uSagBf/
+          AOj2TBpDLeBwd2NvoT/6M3/nZn3Pzt6+DeHsjG6//Br0YUj13f8hwPydTz/eXt5N55fT5d37+fTD
+          /oKCxyQYJrBT8OZsFMI/RyH8NgrOoeB0TlnKvzy2N/APGPHRr29XLWWq5Fq3Krl/47Po4210M+DL
+          LW4de31VoK5Pr/Bv/6cKnb0hTvPcIggoZOxKg68pMPAznK0oJs1D0a0l9f355G9QSwMEFAAAAAgA
+          iCh+XTY8I7vlAQAA0gMAADUAAABNb2NoaUppZ2dsZS9hcHAvc3JjL21haW4vamF2YS9kZXYvbW9j
+          aGlqaWdnbGUvVXRpbC5rdIVSTW/bMAy9+1cQxQ7SqmndTkGGYEiyOQjQDUHWe8DKsqXGtgyJtjME
+          +e+Dv1K0W7GLBPLpkU98rFAdMdOQ6EYWThn7ZLMs11Fki8p5AiwT72wilStJlyTX3X2i13DmsTJW
+          BbmyVGD1HzhGRc7/fvPVGssGw5vwDm35toK9VhRP6BM2KK2Tsc31lDs6ym0pCyQjCzxFUVqXoFyj
+          /dq7igWv5jDoFNDOYVuSANPffALgHAEANJhDgAUUeGKtJBfnDolx+AjBK9nahIwA8xdgtM0M8WuJ
+          pIXFMwPeQ/gy5M2YHwgdcOW4mmAxqpHKayQ9BKwVYMSErF2Z2kwu95vVYTabzYamw3yZq4nLxGM7
+          MoNXAso6zwX0Q2SshQ+QtJ3uzwKY6SIzRS3cvsBuJ4wL6B1i/Snj7f3D9/1htX34sdwd4vvlhg8q
+          vKbal91PostgQot53jnF1BzGReOwgCElU5vr8M16ATfdQ1mV2Q3veQWG4yueADtY9k9+R3hnxwp9
+          idxhMo4hnfeMq9lfYQE2BZZKfbKBAuMcXuyxTLRyie7bpLJCMhx0HnQ/y6F8wGby5/F5u6ZOcIZU
+          upqqmn6R11gwLuug4QyPUrmi8joEdnV0iGPnCyS5+7kR8OnuToAlDhe4RH8AUEsDBBQAAAAIAIgo
+          fl1tSxNxYQAAAHAAAAAuAAAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWluL3Jlcy94bWwvd2FsbHBh
+          cGVyLnhtbC3IMQ7DIAwAwD2vQN6L262KQvIWC9wGFQzCJOH5XXLjLdvIyZzcNBZx8LJPMCy+hChf
+          B0f/PN6wrdNyUUqVKjczchKdSUIrMTjYe68zovqdM6m93/qSkeoPGyveBwbX6Q9QSwECFAMUAAAA
+          CACIKH5d06N/TWgAAACOAAAAHAAAAAAAAAAAAAAApIEAAAAATW9jaGlKaWdnbGUvYnVpbGQuZ3Jh
+          ZGxlLmt0c1BLAQIUAxQAAAAIAIgofl1vBBpXsgAAABgBAAAfAAAAAAAAAAAAAACkgaIAAABNb2No
+          aUppZ2dsZS9zZXR0aW5ncy5ncmFkbGUua3RzUEsBAhQDFAAAAAgAiCh+XSTGD0Z3AAAAlQAAABUA
+          AAAAAAAAAAAAAKSBkQEAAE1vY2hpSmlnZ2xlL1JFQURNRS5tZFBLAQIUAxQAAAAIAIgofl0McA9M
+          SgAAAE8AAAAdAAAAAAAAAAAAAACkgTsCAABNb2NoaUppZ2dsZS9ncmFkbGUucHJvcGVydGllc1BL
+          AQIUAxQAAAAIAIgofl1OwSd69QAAAOYBAAAgAAAAAAAAAAAAAACkgcACAABNb2NoaUppZ2dsZS9h
+          cHAvYnVpbGQuZ3JhZGxlLmt0c1BLAQIUAxQAAAAIAIgofl3KJXSEoQEAAFgEAAAsAAAAAAAAAAAA
+          AACkgfMDAABNb2NoaUppZ2dsZS9hcHAvc3JjL21haW4vQW5kcm9pZE1hbmlmZXN0LnhtbFBLAQIU
+          AxQAAAAIAIgofl1n91lFDAYAAA4QAAA6AAAAAAAAAAAAAACkgd4FAABNb2NoaUppZ2dsZS9hcHAv
+          c3JjL21haW4vamF2YS9kZXYvbW9jaGlqaWdnbGUvUGFpbnRWaWV3Lmt0UEsBAhQDFAAAAAgAiCh+
+          XYQWjZH+DgAAzzIAAD0AAAAAAAAAAAAAAKSBQgwAAE1vY2hpSmlnZ2xlL2FwcC9zcmMvbWFpbi9q
+          YXZhL2Rldi9tb2NoaWppZ2dsZS9NYWluQWN0aXZpdHkua3RQSwECFAMUAAAACACIKH5dVK++7Y4E
+          AAC7DQAANwAAAAAAAAAAAAAApIGbGwAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWluL2phdmEvZGV2
+          L21vY2hpamlnZ2xlL1BhcmFtcy5rdFBLAQIUAxQAAAAIAIgofl3IwnyvawcAAKQUAAA0AAAAAAAA
+          AAAAAACkgX4gAABNb2NoaUppZ2dsZS9hcHAvc3JjL21haW4vamF2YS9kZXYvbW9jaGlqaWdnbGUv
+          U2ltLmt0UEsBAhQDFAAAAAgAiCh+XXoSfRZOCwAANyIAADUAAAAAAAAAAAAAAKSBOygAAE1vY2hp
+          SmlnZ2xlL2FwcC9zcmMvbWFpbi9qYXZhL2Rldi9tb2NoaWppZ2dsZS9ab25lLmt0UEsBAhQDFAAA
+          AAgAiCh+XS+OeZAMBgAAqxEAAEYAAAAAAAAAAAAAAKSB3DMAAE1vY2hpSmlnZ2xlL2FwcC9zcmMv
+          bWFpbi9qYXZhL2Rldi9tb2NoaWppZ2dsZS9Nb2NoaVdhbGxwYXBlclNlcnZpY2Uua3RQSwECFAMU
+          AAAACACIKH5dNjwju+UBAADSAwAANQAAAAAAAAAAAAAApIFMOgAATW9jaGlKaWdnbGUvYXBwL3Ny
+          Yy9tYWluL2phdmEvZGV2L21vY2hpamlnZ2xlL1V0aWwua3RQSwECFAMUAAAACACIKH5dbUsTcWEA
+          AABwAAAALgAAAAAAAAAAAAAApIGEPAAATW9jaGlKaWdnbGUvYXBwL3NyYy9tYWluL3Jlcy94bWwv
+          d2FsbHBhcGVyLnhtbFBLBQYAAAAADgAOAP0EAAAxPQAAAAA=
           EOF
           unzip -q p.zip
-      - name: Apply expanded jiggle & wallpaper features
-        run: |
-          SRC="MochiJiggle/app/src/main/java/dev/mochijiggle"
-          RES="MochiJiggle/app/src/main/res"
-          MANIFEST="MochiJiggle/app/src/main/AndroidManifest.xml"
-          mkdir -p "$SRC" "$RES/xml"
-
-          cat <<'KOTLIN' > "$SRC/JiggleSettings.kt"
-          package dev.mochijiggle
-
-          import android.content.Context
-          import android.content.SharedPreferences
-          import android.graphics.Color
-
-          enum class JiggleMode(val label: String) {
-              SQUASH_STRETCH("Squash & Stretch"),
-              SPRING_WOBBLE("Spring Wobble"),
-              JELLY_RIPPLE("Jelly Ripple"),
-              PENDULUM_SWAY("Pendulum Sway"),
-              ELASTIC_PULSE("Elastic Pulse")
-          }
-
-          enum class BackgroundStyle(val label: String) {
-              OBSIDIAN("Obsidian Dark"),
-              AURORA_GRADIENT("Aurora Gradient"),
-              CUSTOM_IMAGE("Custom Image")
-          }
-
-          data class JiggleConfig(
-              val mode: JiggleMode = JiggleMode.SQUASH_STRETCH,
-              val backgroundStyle: BackgroundStyle = BackgroundStyle.AURORA_GRADIENT,
-              val customBgUri: String? = null,
-              val mochiColor: Int = Color.parseColor("#FF8FAB"),
-              val showGloss: Boolean = true,
-              val showTrail: Boolean = true,
-              val trailLength: Int = 6,
-              val baseRadiusDp: Float = 110f,
-              val stiffness: Float = 140f,
-              val damping: Float = 11f,
-              val maxStretch: Float = 1.65f,
-              val minSquash: Float = 0.55f,
-              val preserveVolume: Boolean = true,
-              val impulseStrength: Float = 1.0f,
-              val gravityPull: Float = 0.35f,
-              val idlePulseAmp: Float = 0.08f,
-              val idlePulseSpeed: Float = 2.4f,
-              val targetFps: Int = 60
-          )
-
-          class JigglePrefs(context: Context) {
-              private val prefs: SharedPreferences =
-                  context.getSharedPreferences("mochi_jiggle_prefs", Context.MODE_PRIVATE)
-
-              fun load(): JiggleConfig {
-                  val modeName = prefs.getString("mode", JiggleMode.SQUASH_STRETCH.name)
-                  val bgName = prefs.getString("bg_style", BackgroundStyle.AURORA_GRADIENT.name)
-                  return JiggleConfig(
-                      mode = runCatching { JiggleMode.valueOf(modeName!!) }.getOrDefault(JiggleMode.SQUASH_STRETCH),
-                      backgroundStyle = runCatching { BackgroundStyle.valueOf(bgName!!) }.getOrDefault(BackgroundStyle.AURORA_GRADIENT),
-                      customBgUri = prefs.getString("custom_bg_uri", null),
-                      mochiColor = prefs.getInt("mochi_color", Color.parseColor("#FF8FAB")),
-                      showGloss = prefs.getBoolean("show_gloss", true),
-                      showTrail = prefs.getBoolean("show_trail", true),
-                      trailLength = prefs.getInt("trail_length", 6).coerceIn(1, 16),
-                      baseRadiusDp = prefs.getFloat("base_radius_dp", 110f).coerceIn(40f, 240f),
-                      stiffness = prefs.getFloat("stiffness", 140f).coerceIn(20f, 500f),
-                      damping = prefs.getFloat("damping", 11f).coerceIn(2f, 40f),
-                      maxStretch = prefs.getFloat("max_stretch", 1.65f).coerceIn(1.05f, 2.5f),
-                      minSquash = prefs.getFloat("min_squash", 0.55f).coerceIn(0.25f, 0.95f),
-                      preserveVolume = prefs.getBoolean("preserve_volume", true),
-                      impulseStrength = prefs.getFloat("impulse_strength", 1.0f).coerceIn(0.1f, 3.0f),
-                      gravityPull = prefs.getFloat("gravity_pull", 0.35f).coerceIn(0f, 2.0f),
-                      idlePulseAmp = prefs.getFloat("idle_pulse_amp", 0.08f).coerceIn(0f, 0.4f),
-                      idlePulseSpeed = prefs.getFloat("idle_pulse_speed", 2.4f).coerceIn(0.2f, 8.0f),
-                      targetFps = prefs.getInt("target_fps", 60).coerceIn(24, 120)
-                  )
-              }
-
-              fun save(cfg: JiggleConfig) {
-                  prefs.edit()
-                      .putString("mode", cfg.mode.name)
-                      .putString("bg_style", cfg.backgroundStyle.name)
-                      .putString("custom_bg_uri", cfg.customBgUri)
-                      .putInt("mochi_color", cfg.mochiColor)
-                      .putBoolean("show_gloss", cfg.showGloss)
-                      .putBoolean("show_trail", cfg.showTrail)
-                      .putInt("trail_length", cfg.trailLength)
-                      .putFloat("base_radius_dp", cfg.baseRadiusDp)
-                      .putFloat("stiffness", cfg.stiffness)
-                      .putFloat("damping", cfg.damping)
-                      .putFloat("max_stretch", cfg.maxStretch)
-                      .putFloat("min_squash", cfg.minSquash)
-                      .putBoolean("preserve_volume", cfg.preserveVolume)
-                      .putFloat("impulse_strength", cfg.impulseStrength)
-                      .putFloat("gravity_pull", cfg.gravityPull)
-                      .putFloat("idle_pulse_amp", cfg.idlePulseAmp)
-                      .putFloat("idle_pulse_speed", cfg.idlePulseSpeed)
-                      .putInt("target_fps", cfg.targetFps)
-                      .apply()
-              }
-          }
-          KOTLIN
-
-          cat <<'KOTLIN' > "$SRC/Jiggle.kt"
-          package dev.mochijiggle
-
-          import kotlin.math.abs
-          import kotlin.math.exp
-          import kotlin.math.hypot
-          import kotlin.math.sin
-
-          class JiggleEngine {
-              var x: Float = 0f
-              var y: Float = 0f
-              var vx: Float = 0f
-              var vy: Float = 0f
-
-              var stretchX: Float = 1f
-              var stretchY: Float = 1f
-              private var vStretch: Float = 0f
-
-              var angleDeg: Float = 0f
-              private var vAngle: Float = 0f
-
-              private var rippleTime: Float = 0f
-              private var rippleActive: Boolean = false
-              private var phase: Float = 0f
-
-              fun setRestCenter(cx: Float, cy: Float, snap: Boolean = false) {
-                  if (snap) {
-                      x = cx
-                      y = cy
-                      vx = 0f
-                      vy = 0f
-                  }
-              }
-
-              fun applyImpulse(dx: Float, dy: Float, strength: Float) {
-                  vx += dx * strength
-                  vy += dy * strength
-                  vStretch += ((dx + dy) * 0.0025f) * strength
-                  vAngle += (dx * 0.08f) * strength
-                  rippleTime = 0f
-                  rippleActive = true
-              }
-
-              fun step(dtRaw: Float, anchorX: Float, anchorY: Float, cfg: JiggleConfig) {
-                  val dt = dtRaw.coerceIn(0.001f, 0.033f)
-                  phase += dt * cfg.idlePulseSpeed
-
-                  val targetY = anchorY + (cfg.gravityPull * 35f)
-                  val ax = (anchorX - x) * cfg.stiffness - vx * cfg.damping
-                  val ay = (targetY - y) * cfg.stiffness - vy * cfg.damping
-                  vx += ax * dt
-                  vy += ay * dt
-                  x += vx * dt
-                  y += vy * dt
-
-                  val speed = hypot(vx.toDouble(), vy.toDouble()).toFloat()
-                  val rawStretchDelta = (speed / 1400f).coerceIn(0f, cfg.maxStretch - 1f)
-
-                  var targetScaleX = 1f
-                  var targetScaleY = 1f
-
-                  when (cfg.mode) {
-                      JiggleMode.SQUASH_STRETCH -> {
-                          if (abs(vx) >= abs(vy)) {
-                              targetScaleX = (1f + rawStretchDelta).coerceAtMost(cfg.maxStretch)
-                              targetScaleY = if (cfg.preserveVolume) {
-                                  (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
-                              } else {
-                                  (1f - rawStretchDelta * 0.5f).coerceIn(cfg.minSquash, cfg.maxStretch)
-                              }
-                          } else {
-                              targetScaleY = (1f + rawStretchDelta).coerceAtMost(cfg.maxStretch)
-                              targetScaleX = if (cfg.preserveVolume) {
-                                  (1f / targetScaleY).coerceIn(cfg.minSquash, cfg.maxStretch)
-                              } else {
-                                  (1f - rawStretchDelta * 0.5f).coerceIn(cfg.minSquash, cfg.maxStretch)
-                              }
-                          }
-                      }
-                      JiggleMode.SPRING_WOBBLE -> {
-                          val wobble = sin(phase * 3.5f) * (rawStretchDelta * 0.85f + 0.02f)
-                          targetScaleX = (1f + wobble).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          targetScaleY = if (cfg.preserveVolume) {
-                              (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          } else {
-                              (1f - wobble).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          }
-                      }
-                      JiggleMode.JELLY_RIPPLE -> {
-                          var wave = 0f
-                          if (rippleActive) {
-                              rippleTime += dt
-                              val envelope = exp(-2.8f * rippleTime)
-                              wave = (sin(22.0 * rippleTime) * envelope).toFloat() * 0.35f
-                              if (rippleTime > 2.2f) rippleActive = false
-                          }
-                          targetScaleX = (1f + wave + rawStretchDelta * 0.4f).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          targetScaleY = if (cfg.preserveVolume) {
-                              (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          } else {
-                              (1f - wave).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          }
-                      }
-                      JiggleMode.PENDULUM_SWAY -> {
-                          val desiredAngle = (vx * 0.025f).coerceIn(-38f, 38f)
-                          val aa = (desiredAngle - angleDeg) * (cfg.stiffness * 0.6f) - vAngle * cfg.damping
-                          vAngle += aa * dt
-                          angleDeg += vAngle * dt
-                          targetScaleX = (1f + rawStretchDelta * 0.35f).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          targetScaleY = if (cfg.preserveVolume) 1f / targetScaleX else 1f
-                      }
-                      JiggleMode.ELASTIC_PULSE -> {
-                          val pulse = sin(phase) * cfg.idlePulseAmp
-                          targetScaleX = (1f + pulse + rawStretchDelta * 0.3f).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          targetScaleY = if (cfg.preserveVolume) {
-                              (1f / targetScaleX).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          } else {
-                              (1f + pulse * 0.7f).coerceIn(cfg.minSquash, cfg.maxStretch)
-                          }
-                      }
-                  }
-
-                  if (cfg.mode != JiggleMode.PENDULUM_SWAY) {
-                      val targetAngle = (vx * 0.012f).coerceIn(-20f, 20f)
-                      val aa = (targetAngle - angleDeg) * (cfg.stiffness * 0.5f) - vAngle * cfg.damping
-                      vAngle += aa * dt
-                      angleDeg += vAngle * dt
-                  }
-
-                  val blend = (1f - exp(-dt * (cfg.stiffness * 0.14f))).coerceIn(0f, 1f)
-                  stretchX += (targetScaleX - stretchX) * blend
-                  stretchY += (targetScaleY - stretchY) * blend
-                  vStretch *= exp(-dt * cfg.damping)
-              }
-          }
-          KOTLIN
-
-          cat <<'KOTLIN' > "$SRC/PaintView.kt"
-          package dev.mochijiggle
-
-          import android.content.Context
-          import android.graphics.Bitmap
-          import android.graphics.BitmapFactory
-          import android.graphics.Canvas
-          import android.graphics.Color
-          import android.graphics.LinearGradient
-          import android.graphics.Paint
-          import android.graphics.RectF
-          import android.graphics.Shader
-          import android.net.Uri
-          import android.util.AttributeSet
-          import android.view.MotionEvent
-          import android.view.View
-
-          private data class TrailSample(val x: Float, val y: Float, val sx: Float, val sy: Float, val rot: Float)
-
-          class MochiCanvasRenderer(context: Context) {
-              private val appContext = context.applicationContext
-              val engine = JiggleEngine()
-              var config: JiggleConfig = JigglePrefs(appContext).load()
-                  set(value) {
-                      field = value
-                      updateColors()
-                      loadCustomBitmapIfNeeded()
-                  }
-
-              private var widthPx: Float = 1080f
-              private var heightPx: Float = 1920f
-              private var initialized = false
-              private var customBgBitmap: Bitmap? = null
-              private var loadedUriStr: String? = null
-
-              private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-              private val mochiPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-              private val trailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-              private val glossPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                  style = Paint.Style.FILL
-                  color = Color.argb(85, 255, 255, 255)
-              }
-              private val ovalRect = RectF()
-              private val trail = ArrayDeque<TrailSample>()
-
-              init {
-                  updateColors()
-                  loadCustomBitmapIfNeeded()
-              }
-
-              private fun updateColors() {
-                  mochiPaint.color = config.mochiColor
-                  trailPaint.color = config.mochiColor
-              }
-
-              private fun loadCustomBitmapIfNeeded() {
-                  if (config.backgroundStyle != BackgroundStyle.CUSTOM_IMAGE || config.customBgUri == null) {
-                      return
-                  }
-                  if (config.customBgUri == loadedUriStr && customBgBitmap != null) return
-                  loadedUriStr = config.customBgUri
-                  runCatching {
-                      val uri = Uri.parse(config.customBgUri)
-                      appContext.contentResolver.openInputStream(uri)?.use { stream ->
-                          customBgBitmap = BitmapFactory.decodeStream(stream)
-                      }
-                  }
-              }
-
-              fun resize(w: Int, h: Int) {
-                  if (w <= 0 || h <= 0) return
-                  widthPx = w.toFloat()
-                  heightPx = h.toFloat()
-                  if (!initialized) {
-                      engine.setRestCenter(widthPx / 2f, heightPx / 2f, snap = true)
-                      initialized = true
-                  }
-                  if (config.backgroundStyle == BackgroundStyle.AURORA_GRADIENT) {
-                      bgPaint.shader = LinearGradient(
-                          0f, 0f, widthPx, heightPx,
-                          intArrayOf(Color.parseColor("#141226"), Color.parseColor("#2A1B3D"), Color.parseColor("#18283B")),
-                          null,
-                          Shader.TileMode.CLAMP
-                      )
-                  } else {
-                      bgPaint.shader = null
-                  }
-              }
-
-              fun pokeCenter() {
-                  engine.applyImpulse(
-                      dx = ((kotlin.random.Random.nextFloat() - 0.5f) * 900f),
-                      dy = (-650f - kotlin.random.Random.nextFloat() * 400f),
-                      strength = config.impulseStrength
-                  )
-              }
-
-              fun onTouch(event: MotionEvent): Boolean {
-                  when (event.actionMasked) {
-                      MotionEvent.ACTION_DOWN -> {
-                          engine.applyImpulse(0f, -450f, config.impulseStrength)
-                          return true
-                      }
-                      MotionEvent.ACTION_MOVE -> {
-                          val dx = (event.x - engine.x) * 6.5f
-                          val dy = (event.y - engine.y) * 6.5f
-                          engine.applyImpulse(dx, dy, config.impulseStrength * 0.45f)
-                          return true
-                      }
-                      MotionEvent.ACTION_UP -> {
-                          engine.applyImpulse(0f, 350f, config.impulseStrength * 0.6f)
-                          return true
-                      }
-                  }
-                  return false
-              }
-
-              fun updateAndDraw(canvas: Canvas, dtSec: Float) {
-                  val cx = widthPx / 2f
-                  val cy = heightPx / 2f
-                  engine.step(dtSec, cx, cy, config)
-
-                  if (config.showTrail) {
-                      trail.addFirst(TrailSample(engine.x, engine.y, engine.stretchX, engine.stretchY, engine.angleDeg))
-                      while (trail.size > config.trailLength) {
-                          trail.removeLast()
-                      }
-                  } else {
-                      trail.clear()
-                  }
-
-                  when (config.backgroundStyle) {
-                      BackgroundStyle.OBSIDIAN -> canvas.drawColor(Color.parseColor("#0D0E15"))
-                      BackgroundStyle.AURORA_GRADIENT -> canvas.drawRect(0f, 0f, widthPx, heightPx, bgPaint)
-                      BackgroundStyle.CUSTOM_IMAGE -> {
-                          val bmp = customBgBitmap
-                          if (bmp != null) {
-                              canvas.drawBitmap(bmp, null, RectF(0f, 0f, widthPx, heightPx), null)
-                          } else {
-                              canvas.drawColor(Color.parseColor("#11131C"))
-                          }
-                      }
-                  }
-
-                  val density = appContext.resources.displayMetrics.density
-                  val r = config.baseRadiusDp * density
-
-                  if (config.showTrail && trail.size > 1) {
-                      trail.forEachIndexed { idx, sample ->
-                          if (idx == 0) return@forEachIndexed
-                          val frac = 1f - (idx.toFloat() / trail.size.toFloat())
-                          trailPaint.alpha = (frac * 55f).toInt().coerceIn(5, 80)
-                          drawMochiShape(
-                              canvas, sample.x, sample.y,
-                              r * (0.85f + 0.15f * frac),
-                              sample.sx, sample.sy, sample.rot,
-                              trailPaint, drawGloss = false
-                          )
-                      }
-                  }
-
-                  drawMochiShape(
-                      canvas, engine.x, engine.y, r,
-                      engine.stretchX, engine.stretchY, engine.angleDeg,
-                      mochiPaint, drawGloss = config.showGloss
-                  )
-              }
-
-              private fun drawMochiShape(
-                  canvas: Canvas,
-                  px: Float,
-                  py: Float,
-                  radius: Float,
-                  sx: Float,
-                  sy: Float,
-                  rotDeg: Float,
-                  paint: Paint,
-                  drawGloss: Boolean
-              ) {
-                  canvas.save()
-                  canvas.translate(px, py)
-                  canvas.rotate(rotDeg)
-                  canvas.scale(sx, sy)
-                  ovalRect.set(-radius, -radius * 0.85f, radius, radius * 0.85f)
-                  canvas.drawRoundRect(ovalRect, radius * 0.72f, radius * 0.72f, paint)
-                  if (drawGloss) {
-                      canvas.drawOval(-radius * 0.55f, -radius * 0.62f, -radius * 0.05f, -radius * 0.25f, glossPaint)
-                  }
-                  canvas.restore()
-              }
-          }
-
-          class PaintView @JvmOverloads constructor(
-              context: Context,
-              attrs: AttributeSet? = null
-          ) : View(context, attrs) {
-
-              private val prefs = JigglePrefs(context)
-              val renderer = MochiCanvasRenderer(context)
-              private var lastFrameNs: Long = 0L
-
-              private val frameRunnable = object : Runnable {
-                  override fun run() {
-                      val now = System.nanoTime()
-                      lastFrameNs = now
-                      invalidate()
-                      val delayMs = (1000L / renderer.config.targetFps).coerceAtLeast(8L)
-                      postDelayed(this, delayMs)
-                  }
-              }
-
-              fun reloadConfig() {
-                  renderer.config = prefs.load()
-              }
-
-              override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-                  super.onSizeChanged(w, h, oldw, oldh)
-                  renderer.resize(w, h)
-              }
-
-              override fun onTouchEvent(event: MotionEvent): Boolean {
-                  return renderer.onTouch(event) || super.onTouchEvent(event)
-              }
-
-              override fun onDraw(canvas: Canvas) {
-                  super.onDraw(canvas)
-                  renderer.updateAndDraw(canvas, 0.016f)
-              }
-
-              override fun onAttachedToWindow() {
-                  super.onAttachedToWindow()
-                  reloadConfig()
-                  lastFrameNs = 0L
-                  post(frameRunnable)
-              }
-
-              override fun onDetachedFromWindow() {
-                  removeCallbacks(frameRunnable)
-                  super.onDetachedFromWindow()
-              }
-          }
-          KOTLIN
-
-          cat <<'KOTLIN' > "$SRC/MochiWallpaperService.kt"
-          package dev.mochijiggle
-
-          import android.graphics.Canvas
-          import android.os.Handler
-          import android.os.Looper
-          import android.service.wallpaper.WallpaperService
-          import android.view.MotionEvent
-          import android.view.SurfaceHolder
-
-          class MochiWallpaperService : WallpaperService() {
-              override fun onCreateEngine(): Engine = MochiEngine()
-
-              private inner class MochiEngine : Engine() {
-                  private val prefs = JigglePrefs(this@MochiWallpaperService)
-                  private val renderer = MochiCanvasRenderer(this@MochiWallpaperService)
-                  private val handler = Handler(Looper.getMainLooper())
-                  private var visible = false
-                  private var lastFrameNs = 0L
-
-                  private val drawRunnable = object : Runnable {
-                      override fun run() {
-                          if (!visible) return
-                          drawFrame()
-                          val delayMs = (1000L / renderer.config.targetFps).coerceAtLeast(8L)
-                          handler.postDelayed(this, delayMs)
-                      }
-                  }
-
-                  override fun onSurfaceCreated(holder: SurfaceHolder) {
-                      super.onSurfaceCreated(holder)
-                      renderer.config = prefs.load()
-                  }
-
-                  override fun onSurfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-                      super.onSurfaceChanged(holder, format, width, height)
-                      renderer.resize(width, height)
-                  }
-
-                  override fun onVisibilityChanged(visible: Boolean) {
-                      this.visible = visible
-                      handler.removeCallbacks(drawRunnable)
-                      if (visible) {
-                          renderer.config = prefs.load()
-                          lastFrameNs = 0L
-                          handler.post(drawRunnable)
-                      }
-                  }
-
-                  override fun onOffsetsChanged(
-                      xOffset: Float,
-                      yOffset: Float,
-                      xOffsetStep: Float,
-                      yOffsetStep: Float,
-                      xPixelOffset: Int,
-                      yPixelOffset: Int
-                  ) {
-                      super.onOffsetsChanged(xOffset, yOffset, xOffsetStep, yOffsetStep, xPixelOffset, yPixelOffset)
-                      renderer.engine.applyImpulse(
-                          dx = (xOffset - 0.5f) * 280f,
-                          dy = (yOffset - 0.5f) * 140f,
-                          strength = renderer.config.impulseStrength * 0.5f
-                      )
-                  }
-
-                  override fun onTouchEvent(event: MotionEvent) {
-                      super.onTouchEvent(event)
-                      renderer.onTouch(event)
-                  }
-
-                  override fun onDestroy() {
-                      super.onDestroy()
-                      handler.removeCallbacks(drawRunnable)
-                  }
-
-                  private fun drawFrame() {
-                      val now = System.nanoTime()
-                      val dt = if (lastFrameNs == 0L) 0.016f else ((now - lastFrameNs) / 1_000_000_000f)
-                      lastFrameNs = now
-
-                      val holder = surfaceHolder
-                      var canvas: Canvas? = null
-                      try {
-                          canvas = holder.lockCanvas()
-                          if (canvas != null) {
-                              renderer.updateAndDraw(canvas, dt)
-                          }
-                      } finally {
-                          if (canvas != null) {
-                              holder.unlockCanvasAndPost(canvas)
-                          }
-                      }
-                  }
-              }
-          }
-          KOTLIN
-
-          cat <<'KOTLIN' > "$SRC/MainActivity.kt"
-          package dev.mochijiggle
-
-          import android.app.Activity
-          import android.app.WallpaperManager
-          import android.content.ComponentName
-          import android.content.Intent
-          import android.graphics.Color
-          import android.os.Bundle
-          import android.view.Gravity
-          import android.widget.Button
-          import android.widget.FrameLayout
-          import android.widget.LinearLayout
-
-          class MainActivity : Activity() {
-              private lateinit var paintView: PaintView
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-
-                  val root = FrameLayout(this)
-                  paintView = PaintView(this)
-                  root.addView(
-                      paintView,
-                      FrameLayout.LayoutParams(
-                          FrameLayout.LayoutParams.MATCH_PARENT,
-                          FrameLayout.LayoutParams.MATCH_PARENT
-                      )
-                  )
-
-                  val bar = LinearLayout(this).apply {
-                      orientation = LinearLayout.HORIZONTAL
-                      gravity = Gravity.CENTER
-                      setBackgroundColor(Color.argb(165, 15, 16, 24))
-                      setPadding(24, 20, 24, 20)
-                  }
-
-                  val pokeBtn = Button(this).apply {
-                      text = "Poke"
-                      setOnClickListener { paintView.renderer.pokeCenter() }
-                  }
-
-                  val settingsBtn = Button(this).apply {
-                      text = "Settings"
-                      setOnClickListener {
-                          startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
-                      }
-                  }
-
-                  val wallpaperBtn = Button(this).apply {
-                      text = "Wallpaper"
-                      setOnClickListener {
-                          val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-                              putExtra(
-                                  WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-                                  ComponentName(this@MainActivity, MochiWallpaperService::class.java)
-                              )
-                          }
-                          startActivity(intent)
-                      }
-                  }
-
-                  bar.addView(pokeBtn)
-                  bar.addView(settingsBtn)
-                  bar.addView(wallpaperBtn)
-
-                  root.addView(
-                      bar,
-                      FrameLayout.LayoutParams(
-                          FrameLayout.LayoutParams.MATCH_PARENT,
-                          FrameLayout.LayoutParams.WRAP_CONTENT,
-                          Gravity.BOTTOM
-                      )
-                  )
-                  setContentView(root)
-              }
-
-              override fun onResume() {
-                  super.onResume()
-                  paintView.reloadConfig()
-              }
-          }
-          KOTLIN
-
-          cat <<'KOTLIN' > "$SRC/SettingsActivity.kt"
-          package dev.mochijiggle
-
-          import android.app.Activity
-          import android.content.Intent
-          import android.graphics.Color
-          import android.os.Bundle
-          import android.widget.ArrayAdapter
-          import android.widget.Button
-          import android.widget.CheckBox
-          import android.widget.LinearLayout
-          import android.widget.ScrollView
-          import android.widget.SeekBar
-          import android.widget.Spinner
-          import android.widget.TextView
-
-          class SettingsActivity : Activity() {
-              private lateinit var prefs: JigglePrefs
-              private lateinit var cfg: JiggleConfig
-              private var bgUriText: TextView? = null
-
-              companion object {
-                  private const val REQ_PICK_IMAGE = 1001
-              }
-
-              override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-                  super.onActivityResult(requestCode, resultCode, data)
-                  if (requestCode == REQ_PICK_IMAGE && resultCode == RESULT_OK) {
-                      val uri = data?.data ?: return
-                      runCatching {
-                          contentResolver.takePersistableUriPermission(
-                              uri,
-                              Intent.FLAG_GRANT_READ_URI_PERMISSION
-                          )
-                      }
-                      cfg = cfg.copy(customBgUri = uri.toString(), backgroundStyle = BackgroundStyle.CUSTOM_IMAGE)
-                      prefs.save(cfg)
-                      bgUriText?.text = "Custom BG: ${uri.lastPathSegment ?: uri}"
-                  }
-              }
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  prefs = JigglePrefs(this)
-                  cfg = prefs.load()
-
-                  val scroll = ScrollView(this)
-                  val col = LinearLayout(this).apply {
-                      orientation = LinearLayout.VERTICAL
-                      setPadding(36, 36, 36, 72)
-                  }
-                  scroll.addView(col)
-
-                  col.addView(label("Jiggle Mode"))
-                  val modeSpinner = Spinner(this).apply {
-                      adapter = ArrayAdapter(
-                          this@SettingsActivity,
-                          android.R.layout.simple_spinner_dropdown_item,
-                          JiggleMode.values().map { it.label }
-                      )
-                      setSelection(cfg.mode.ordinal)
-                  }
-                  col.addView(modeSpinner)
-
-                  col.addView(label("Background Style"))
-                  val bgSpinner = Spinner(this).apply {
-                      adapter = ArrayAdapter(
-                          this@SettingsActivity,
-                          android.R.layout.simple_spinner_dropdown_item,
-                          BackgroundStyle.values().map { it.label }
-                      )
-                      setSelection(cfg.backgroundStyle.ordinal)
-                  }
-                  col.addView(bgSpinner)
-
-                  val pickBgBtn = Button(this).apply {
-                      text = "Pick Background Image"
-                      setOnClickListener {
-                          val pickIntent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                              addCategory(Intent.CATEGORY_OPENABLE)
-                              type = "image/*"
-                          }
-                          startActivityForResult(pickIntent, REQ_PICK_IMAGE)
-                      }
-                  }
-                  col.addView(pickBgBtn)
-                  bgUriText = label("Custom BG: ${cfg.customBgUri ?: "None"}")
-                  col.addView(bgUriText)
-
-                  col.addView(label("Mochi Color"))
-                  val colorRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-                  val presets = listOf(
-                      "Sakura" to "#FF8FAB",
-                      "Mint" to "#70E1C8",
-                      "Lavender" to "#B59BFF",
-                      "Peach" to "#FFB37B",
-                      "Sky" to "#7CC6FE"
-                  )
-                  presets.forEach { (name, hex) ->
-                      val parsed = Color.parseColor(hex)
-                      colorRow.addView(Button(this).apply {
-                          text = name
-                          setOnClickListener {
-                              cfg = cfg.copy(mochiColor = parsed)
-                              prefs.save(cfg)
-                          }
-                      })
-                  }
-                  col.addView(colorRow)
-
-                  val preserveVolBox = CheckBox(this).apply {
-                      text = "Preserve Volume (Squash & Stretch)"
-                      isChecked = cfg.preserveVolume
-                  }
-                  val glossBox = CheckBox(this).apply {
-                      text = "Show Gloss Highlight"
-                      isChecked = cfg.showGloss
-                  }
-                  val trailBox = CheckBox(this).apply {
-                      text = "Show Motion Trail"
-                      isChecked = cfg.showTrail
-                  }
-                  col.addView(preserveVolBox)
-                  col.addView(glossBox)
-                  col.addView(trailBox)
-
-                  addSlider(col, "Size (dp)", 40, 240, cfg.baseRadiusDp.toInt()) { v ->
-                      cfg = cfg.copy(baseRadiusDp = v.toFloat())
-                  }
-                  addSlider(col, "Stiffness", 20, 500, cfg.stiffness.toInt()) { v ->
-                      cfg = cfg.copy(stiffness = v.toFloat())
-                  }
-                  addSlider(col, "Damping", 2, 40, cfg.damping.toInt()) { v ->
-                      cfg = cfg.copy(damping = v.toFloat())
-                  }
-                  addSlider(col, "Max Stretch (x100)", 105, 250, (cfg.maxStretch * 100).toInt()) { v ->
-                      cfg = cfg.copy(maxStretch = v / 100f)
-                  }
-                  addSlider(col, "Min Squash (x100)", 25, 95, (cfg.minSquash * 100).toInt()) { v ->
-                      cfg = cfg.copy(minSquash = v / 100f)
-                  }
-                  addSlider(col, "Impulse Strength (x100)", 10, 300, (cfg.impulseStrength * 100).toInt()) { v ->
-                      cfg = cfg.copy(impulseStrength = v / 100f)
-                  }
-                  addSlider(col, "Gravity Pull (x100)", 0, 200, (cfg.gravityPull * 100).toInt()) { v ->
-                      cfg = cfg.copy(gravityPull = v / 100f)
-                  }
-                  addSlider(col, "Idle Pulse Amp (x100)", 0, 40, (cfg.idlePulseAmp * 100).toInt()) { v ->
-                      cfg = cfg.copy(idlePulseAmp = v / 100f)
-                  }
-                  addSlider(col, "Trail Length", 1, 16, cfg.trailLength) { v ->
-                      cfg = cfg.copy(trailLength = v)
-                  }
-                  addSlider(col, "Target FPS", 24, 120, cfg.targetFps) { v ->
-                      cfg = cfg.copy(targetFps = v)
-                  }
-
-                  val saveBtn = Button(this).apply {
-                      text = "Save Settings"
-                      setOnClickListener {
-                          cfg = cfg.copy(
-                              mode = JiggleMode.values()[modeSpinner.selectedItemPosition],
-                              backgroundStyle = BackgroundStyle.values()[bgSpinner.selectedItemPosition],
-                              preserveVolume = preserveVolBox.isChecked,
-                              showGloss = glossBox.isChecked,
-                              showTrail = trailBox.isChecked
-                          )
-                          prefs.save(cfg)
-                          finish()
-                      }
-                  }
-                  col.addView(saveBtn)
-
-                  setContentView(scroll)
-              }
-
-              private fun label(text: String) = TextView(this).apply {
-                  this.text = text
-                  setPadding(0, 18, 0, 6)
-              }
-
-              private fun addSlider(
-                  parent: LinearLayout,
-                  title: String,
-                  min: Int,
-                  max: Int,
-                  current: Int,
-                  onChange: (Int) -> Unit
-              ) {
-                  val tv = label("$title: $current")
-                  val sb = SeekBar(this).apply {
-                      this.max = max - min
-                      progress = (current - min).coerceIn(0, max - min)
-                      setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                          override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                              val actual = min + progress
-                              tv.text = "$title: $actual"
-                              onChange(actual)
-                              prefs.save(cfg)
-                          }
-                          override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-                          override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-                      })
-                  }
-                  parent.addView(tv)
-                  parent.addView(sb)
-              }
-          }
-          KOTLIN
-
-          cat <<'KOTLIN' > "$SRC/Util.kt"
-          package dev.mochijiggle
-
-          object Util {
-              fun clamp(value: Float, min: Float, max: Float): Float = value.coerceIn(min, max)
-          }
-          KOTLIN
-
-          cat <<'XML' > "$RES/xml/wallpaper.xml"
-          <?xml version="1.0" encoding="utf-8"?>
-          <wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
-              android:label="MochiJiggle Live Wallpaper"
-              android:settingsActivity="dev.mochijiggle.SettingsActivity" />
-          XML
-
-          cat <<'XML' > "$MANIFEST"
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-              <uses-feature
-                  android:name="android.software.live_wallpaper"
-                  android:required="true" />
-
-              <application
-                  android:allowBackup="true"
-                  android:label="MochiJiggle"
-                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
-
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-
-                  <activity
-                      android:name=".SettingsActivity"
-                      android:exported="false" />
-
-                  <service
-                      android:name=".MochiWallpaperService"
-                      android:exported="true"
-                      android:permission="android.permission.BIND_WALLPAPER">
-                      <intent-filter>
-                          <action android:name="android.service.wallpaper.WallpaperService" />
-                      </intent-filter>
-                      <meta-data
-                          android:name="android.service.wallpaper"
-                          android:resource="@xml/wallpaper" />
-                  </service>
-
-              </application>
-          </manifest>
-          XML
       - name: Build
         run: cd MochiJiggle && gradle assembleDebug
       - uses: actions/upload-artifact@v4
